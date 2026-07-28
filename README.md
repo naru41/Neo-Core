@@ -2,15 +2,18 @@
 
 Bootstrap implementation of Phases 0–3 from the Master Specification. It creates
 validated JSON city specifications while preserving the canon in
-`plan/Neo-Core_World_Setting_for_Codex.md`.
+`Plan/Neo-Core_World_Setting_for_Codex.md`.
 
-Codex orchestrates the pipeline. Ollama proposes schema-constrained city data.
+Codex orchestrates the pipeline. Ollama proposes JSON city concepts that
+Pydantic validates before deterministic generation.
 Deterministic validators remain the authority for topology, traceability, and
 sector identity.
 
 The planner parses Ring, sector, spine, torque-budget, and seed requirements.
 Ollama receives solver feedback for up to three attempts; invalid output falls
 back to deterministic generation and repair.
+Structured planning disables extended model thinking to keep local generation
+within the configured 300-second timeout.
 
 ## Setup
 
@@ -20,11 +23,11 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-Ollama defaults to `http://127.0.0.1:11434` and `qwen2.5:3b`. Override them with:
+Ollama defaults to `http://127.0.0.1:11434` and `qwen3.6:27b`. Override them with:
 
 ```powershell
 $env:NEO_CORE_OLLAMA_URL = "http://127.0.0.1:11434"
-$env:NEO_CORE_OLLAMA_MODEL = "qwen3.6:latest"
+$env:NEO_CORE_OLLAMA_MODEL = "qwen3.6:27b"
 ```
 
 ## Commands

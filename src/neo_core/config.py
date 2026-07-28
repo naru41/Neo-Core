@@ -8,8 +8,8 @@ from pydantic import BaseModel, Field
 
 class AppConfig(BaseModel):
     ollama_url: str = "http://127.0.0.1:11434"
-    ollama_model: str = "qwen2.5:3b"
-    ollama_timeout: float = Field(default=120.0, gt=0)
+    ollama_model: str = "qwen3.6:27b"
+    ollama_timeout: float = Field(default=300.0, gt=0)
     output_dir: Path = Path("outputs")
 
     @classmethod

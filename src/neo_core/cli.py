@@ -55,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--prompt",
         default="Generate the canonical 8-sector Ring 4 walkable prototype.",
     )
-    plan.add_argument("--output", type=Path, default=Path("outputs/city_spec.json"))
+    plan.add_argument("--output", type=Path)
 
     for name in ("validate", "validate-identity"):
         command = commands.add_parser(name)
@@ -78,12 +78,13 @@ def main(argv: list[str] | None = None) -> int:
         errors = validate_city(city)
         if errors:
             return _report(errors)
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(
+        output = args.output or config.output_dir / "city_spec.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(
             city.model_dump_json(indent=2) + "\n",
             encoding="utf-8",
         )
-        print(args.output)
+        print(output)
         return 0
 
     city = _load(args.path)

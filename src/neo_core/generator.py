@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import hashlib
 import random
 
 from .models import (
     CitySpec,
     ClockCell,
     DesignProposal,
+    GraphSignature,
     PlanningRequirements,
     Quarter,
     Ring,
@@ -99,6 +101,29 @@ LAYOUT_SHAPES = [
     [3, 5, 7, 11],
 ]
 
+QUARTER_LAYOUTS = [
+    [2, 3, 5, 7, 11],
+    [2, 4, 7, 11, 16],
+]
+
+
+def _stable_seed(
+    city_seed: int,
+    ring_id: str,
+    sector_id: str,
+    quarter_id: str,
+) -> int:
+    source = f"{city_seed}|{ring_id}|{sector_id}|{quarter_id}"
+    return int.from_bytes(hashlib.sha256(source.encode()).digest()[:8], "big")
+
+
+def _graph(node_count: int, close_loop: bool = False) -> GraphSignature:
+    nodes = [f"N{index}" for index in range(node_count)]
+    edges = [(nodes[index], nodes[index + 1]) for index in range(node_count - 1)]
+    if close_loop and node_count > 2:
+        edges.append((nodes[-1], nodes[0]))
+    return GraphSignature(nodes=nodes, edges=edges)
+
 
 def generate_ring(requirements: PlanningRequirements) -> Ring:
     return Ring(
@@ -144,39 +169,55 @@ def generate_city(
 
         for local_index, district in enumerate(district_order):
             index = quarter_index * 4 + local_index
+            variant = (index + seed) % len(LAYOUT_SHAPES)
             sector_id = f"R4-S{index + 1:03d}"
             spine_id = f"SPINE-{quarter_index + 1:02d}"
             sector_ids.append(sector_id)
-            traits = {name: values[index] for name, values in TRAITS.items()}
+            traits = {name: values[variant] for name, values in TRAITS.items()}
             landmark = traits["primary_landmark"]
+            identity_seed = _stable_seed(seed, "R4", sector_id, quarter_id)
 
             identity = SectorIdentity(
                 identity_id=f"IDENTITY-{sector_id}",
+                identity_seed=identity_seed,
                 identity_name=landmark.title(),
                 district_family=district,
                 cultural_theme=quarter[1],
-                historical_origin=f"Ring 4 expansion record {index + 17}",
+                historical_origin=f"Ring 4 expansion record {variant + 17}",
                 dominant_profession=district.lower(),
                 social_class="Bourgeoisie",
                 secondary_landmark=f"{district} service chronometer {index + 1}",
-                layout_shape=LAYOUT_SHAPES[index],
-                lighting_signature=f"brass lumen phase {index + 1}",
-                sound_signature=f"mechanical cadence {index + 1}",
-                weather_exposure=f"shielded exposure band {index % 3 + 1}",
+                layout_shape=LAYOUT_SHAPES[variant],
+                street_graph=_graph(variant + 4, close_loop=variant % 2 == 0),
+                traversal_graph=_graph(variant + 3, close_loop=variant % 3 == 0),
+                torque_behavior=f"torque phase {variant + 1}",
+                lighting_signature=f"brass lumen phase {variant + 1}",
+                sound_signature=f"mechanical cadence {variant + 1}",
+                weather_exposure=f"shielded exposure band {variant % 3 + 1}",
                 public_activity=f"{district} public cycle",
-                black_market_activity=f"unlicensed exchange route {index + 1}",
-                daily_schedule=f"work cycle offset minute {5 + index * 3}",
-                movement_phase_behavior=f"route shift pattern {index + 1}",
-                secondary_gameplay_route=f"maintenance bypass {index + 1}",
-                parkour_signature=f"momentum chain {index + 1}",
-                combat_signature=f"cover geometry {index + 1}",
-                stealth_signature=f"machine shadow path {index + 1}",
-                loot_signature=f"{district} component cache {index + 1}",
-                repair_signature=f"service clearance sequence {index + 1}",
-                narrative_hook=f"Disengagement ledger fragment {index + 1}",
+                black_market_activity=f"unlicensed exchange route {variant + 1}",
+                daily_schedule=f"work cycle offset minute {5 + variant * 3}",
+                movement_phase_behavior=f"route shift pattern {variant + 1}",
+                movement_window_opportunity=f"alignment window {variant + 1}",
+                secondary_gameplay_route=f"maintenance bypass {variant + 1}",
+                parkour_signature=f"momentum chain {variant + 1}",
+                combat_signature=f"cover geometry {variant + 1}",
+                stealth_signature=f"machine shadow path {variant + 1}",
+                loot_signature=f"{district} component cache {variant + 1}",
+                repair_signature=f"service clearance sequence {variant + 1}",
+                narrative_hook=f"Disengagement ledger fragment {variant + 1}",
                 faction_presence="Independent Guilds",
-                color_material_palette=f"oxidized brass palette {index + 1}",
-                silhouette_profile=f"clock profile {index + 1}",
+                color_material_palette=f"oxidized brass palette {variant + 1}",
+                silhouette_profile=f"clock profile {variant + 1}",
+                tags=[
+                    district.lower().replace(" ", "_"),
+                    f"quarter_{quarter_index + 1}",
+                    f"identity_{identity_seed % 10007}",
+                ],
+                landmark_tags=[
+                    landmark.split()[0],
+                    traits["mechanical_signature"].split()[0],
+                ],
                 **traits,
             )
             sectors.append(
@@ -188,11 +229,23 @@ def generate_city(
                         id=f"CELL-{sector_id}",
                         structural_platform=f"PLATFORM-{sector_id}",
                         torque_input=f"{spine_id}/TORQUE/{sector_id}",
+                        torque_output=f"{sector_id}/TORQUE/LOCAL",
+                        torque_junction=f"TORQUE-JUNCTION-{sector_id}",
                         particle_input=f"{spine_id}/PARTICLE/{sector_id}",
+                        particle_output=f"{sector_id}/PARTICLE/LOCAL",
+                        particle_junction=f"PARTICLE-JUNCTION-{sector_id}",
                         locking_clutch=f"CLUTCH-{sector_id}",
                         maintenance_route=f"MAINT-{sector_id}",
                         public_route=f"PUBLIC-{sector_id}",
                         emergency_route=f"EMERGENCY-{sector_id}",
+                        damage_boundary=f"DAMAGE-BOUNDARY-{sector_id}",
+                        dependency_list=[spine_id, f"PLATFORM-{sector_id}"],
+                        construction_sequence=[
+                            "structural_platform",
+                            "torque_junction",
+                            "particle_junction",
+                            "route_clearance",
+                        ],
                         failure_states=["torque_starvation", identity.failure_signature],
                         repair_clearance=f"CLEARANCE-{sector_id}",
                     ),
@@ -204,11 +257,25 @@ def generate_city(
             Quarter(
                 id=quarter_id,
                 name=quarter[0],
+                cultural_identity=quarter[1],
                 shared_theme=quarter[1],
                 shared_landmark=quarter[2],
                 shared_conflict=quarter[3],
                 shared_torque_concept=quarter[4],
                 shared_particle_concept=quarter[5],
+                architectural_language=f"quarter architecture {quarter_index + 1}",
+                street_topology=f"quarter street system {quarter_index + 1}",
+                maintenance_layout=f"quarter maintenance circuit {quarter_index + 1}",
+                traversal_pattern=f"quarter traversal circuit {quarter_index + 1}",
+                mechanical_behavior=f"quarter mechanism cycle {quarter_index + 1}",
+                movement_behavior=f"quarter movement phase {quarter_index + 1}",
+                failure_pattern=f"quarter failure cascade {quarter_index + 1}",
+                layout_shape=QUARTER_LAYOUTS[quarter_index],
+                    tags=[
+                        f"quarter_{quarter_index + 1}",
+                        quarter[1].split()[0],
+                        quarter[2].split()[0],
+                    ],
                 sector_ids=sector_ids,
             )
         )
