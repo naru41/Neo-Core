@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,8 +39,11 @@ class PythonModuleAdapter:
         self.module = module
 
     def health(self) -> ToolHealth:
-        available = importlib.util.find_spec(self.module) is not None
-        return ToolHealth(self.name, available, self.module if available else "deferred")
+        try:
+            importlib.import_module(self.module)
+        except (ImportError, RuntimeError) as error:
+            return ToolHealth(self.name, False, str(error))
+        return ToolHealth(self.name, True, self.module)
 
 
 def external_tool_health() -> list[ToolHealth]:
@@ -55,7 +58,7 @@ def external_tool_health() -> list[ToolHealth]:
     adapters: list[ToolAdapter] = [
         ExecutableAdapter("Blender", "blender", blender),
         ExecutableAdapter("Unity", "Unity", unity),
-        PythonModuleAdapter("OpenSeesPy", "openseespy"),
+        PythonModuleAdapter("OpenSeesPy", "openseespy.opensees"),
         PythonModuleAdapter("PyChrono", "pychrono"),
     ]
     return [adapter.health() for adapter in adapters]

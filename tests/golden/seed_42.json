@@ -1,9 +1,17 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "city_name": "Grand Drive",
   "prototype_name": "Ring 4 Walkable Prototype",
   "seed": 42,
   "core_id": "CORE-001",
+  "units": {
+    "length": "meter",
+    "mass": "kilogram",
+    "time": "second",
+    "force": "newton",
+    "torque": "newton_meter",
+    "particle_flow": "particle_unit_per_second"
+  },
   "ring": {
     "id": "R4",
     "name": "The Bourgeois Axle",
@@ -18,13 +26,13 @@
     {
       "id": "SPINE-01",
       "core_id": "CORE-001",
-      "torque_capacity": 300.0,
+      "torque_capacity": 400.0,
       "particle_capacity": 300.0
     },
     {
       "id": "SPINE-02",
       "core_id": "CORE-001",
-      "torque_capacity": 300.0,
+      "torque_capacity": 400.0,
       "particle_capacity": 300.0
     }
   ],
@@ -32,11 +40,31 @@
     {
       "id": "R4-Q01",
       "name": "The Steam Ledger Quarter",
+      "cultural_identity": "public utilities and contested commerce",
       "shared_theme": "public utilities and contested commerce",
       "shared_landmark": "The Counterweighted Exchange",
       "shared_conflict": "guild ownership versus public access",
       "shared_torque_concept": "shared flywheel auction cycles",
       "shared_particle_concept": "pressure-balanced Particle distribution",
+      "architectural_language": "quarter architecture 1",
+      "street_topology": "quarter street system 1",
+      "maintenance_layout": "quarter maintenance circuit 1",
+      "traversal_pattern": "quarter traversal circuit 1",
+      "mechanical_behavior": "quarter mechanism cycle 1",
+      "movement_behavior": "quarter movement phase 1",
+      "failure_pattern": "quarter failure cascade 1",
+      "layout_shape": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "tags": [
+        "quarter_1",
+        "public",
+        "The"
+      ],
       "sector_ids": [
         "R4-S001",
         "R4-S002",
@@ -48,11 +76,31 @@
     {
       "id": "R4-Q02",
       "name": "The Ink and Brass Quarter",
+      "cultural_identity": "independent publishing and covert engineering",
       "shared_theme": "independent publishing and covert engineering",
       "shared_landmark": "The Twelve-Drum Printing Tower",
       "shared_conflict": "censorship versus underground publication",
       "shared_torque_concept": "intermittent press-cycle torque",
       "shared_particle_concept": "low-output Particle masking",
+      "architectural_language": "quarter architecture 2",
+      "street_topology": "quarter street system 2",
+      "maintenance_layout": "quarter maintenance circuit 2",
+      "traversal_pattern": "quarter traversal circuit 2",
+      "mechanical_behavior": "quarter mechanism cycle 2",
+      "movement_behavior": "quarter movement phase 2",
+      "failure_pattern": "quarter failure cascade 2",
+      "layout_shape": [
+        2,
+        4,
+        7,
+        11,
+        16
+      ],
+      "tags": [
+        "quarter_2",
+        "independent",
+        "The"
+      ],
       "sector_ids": [
         "R4-S005",
         "R4-S006",
@@ -72,59 +120,149 @@
         "id": "CELL-R4-S001",
         "structural_platform": "PLATFORM-R4-S001",
         "torque_input": "SPINE-01/TORQUE/R4-S001",
+        "torque_output": "R4-S001/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S001",
         "particle_input": "SPINE-01/PARTICLE/R4-S001",
+        "particle_output": "R4-S001/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S001",
         "locking_clutch": "CLUTCH-R4-S001",
         "maintenance_route": "MAINT-R4-S001",
         "public_route": "PUBLIC-R4-S001",
         "emergency_route": "EMERGENCY-R4-S001",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S001",
+        "dependency_list": [
+          "SPINE-01",
+          "PLATFORM-R4-S001"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "crane lock cascade"
+          "magnetic crate avalanche"
         ],
         "repair_clearance": "CLEARANCE-R4-S001"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S001",
-        "identity_name": "Walking Calibration Crane",
+        "identity_seed": 5192792823059069070,
+        "identity_name": "Folding Spice Clock",
         "district_family": "Citizen Slumber",
         "cultural_theme": "public utilities and contested commerce",
-        "historical_origin": "Ring 4 expansion record 17",
+        "historical_origin": "Ring 4 expansion record 19",
         "dominant_profession": "citizen slumber",
         "social_class": "Bourgeoisie",
-        "architectural_language": "riveted gothic arcades",
-        "primary_landmark": "walking calibration crane",
+        "architectural_language": "folding bazaar frames",
+        "primary_landmark": "folding spice clock",
         "secondary_landmark": "Citizen Slumber service chronometer 1",
-        "street_topology": "radial workshop ladder",
+        "street_topology": "folding market grid",
         "layout_shape": [
           1,
-          1,
           2,
-          3
+          3,
+          5
         ],
-        "vertical_profile": "stepped lowrise",
-        "mechanical_signature": "walking cranes",
-        "particle_signature": "binding sparks",
-        "lighting_signature": "brass lumen phase 1",
-        "sound_signature": "mechanical cadence 1",
-        "weather_exposure": "shielded exposure band 1",
-        "local_hazard": "crane sweep",
-        "security_style": "guild sentries",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N0"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ]
+          ]
+        },
+        "vertical_profile": "layered canopy",
+        "mechanical_signature": "retractable market lanes",
+        "torque_behavior": "torque phase 3",
+        "particle_signature": "magnetic price tags",
+        "lighting_signature": "brass lumen phase 3",
+        "sound_signature": "mechanical cadence 3",
+        "weather_exposure": "shielded exposure band 3",
+        "local_hazard": "magnetic cargo surge",
+        "security_style": "merchant bond guards",
         "public_activity": "Citizen Slumber public cycle",
-        "black_market_activity": "unlicensed exchange route 1",
-        "daily_schedule": "work cycle offset minute 5",
-        "movement_phase_behavior": "route shift pattern 1",
-        "primary_gameplay_route": "crane arm to gear loft",
-        "secondary_gameplay_route": "maintenance bypass 1",
-        "parkour_signature": "momentum chain 1",
-        "combat_signature": "cover geometry 1",
-        "stealth_signature": "machine shadow path 1",
-        "loot_signature": "Citizen Slumber component cache 1",
-        "failure_signature": "crane lock cascade",
-        "repair_signature": "service clearance sequence 1",
-        "narrative_hook": "Disengagement ledger fragment 1",
+        "black_market_activity": "unlicensed exchange route 3",
+        "daily_schedule": "work cycle offset minute 11",
+        "movement_phase_behavior": "route shift pattern 3",
+        "movement_window_opportunity": "alignment window 3",
+        "primary_gameplay_route": "stall canopy to cargo rail",
+        "secondary_gameplay_route": "maintenance bypass 3",
+        "parkour_signature": "momentum chain 3",
+        "combat_signature": "cover geometry 3",
+        "stealth_signature": "machine shadow path 3",
+        "loot_signature": "Citizen Slumber component cache 3",
+        "failure_signature": "magnetic crate avalanche",
+        "repair_signature": "service clearance sequence 3",
+        "narrative_hook": "Disengagement ledger fragment 3",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 1",
-        "silhouette_profile": "clock profile 1"
+        "color_material_palette": "oxidized brass palette 3",
+        "silhouette_profile": "clock profile 3",
+        "tags": [
+          "citizen_slumber",
+          "quarter_1",
+          "identity_9006"
+        ],
+        "landmark_tags": [
+          "folding",
+          "retractable"
+        ]
       }
     },
     {
@@ -136,59 +274,159 @@
         "id": "CELL-R4-S002",
         "structural_platform": "PLATFORM-R4-S002",
         "torque_input": "SPINE-01/TORQUE/R4-S002",
+        "torque_output": "R4-S002/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S002",
         "particle_input": "SPINE-01/PARTICLE/R4-S002",
+        "particle_output": "R4-S002/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S002",
         "locking_clutch": "CLUTCH-R4-S002",
         "maintenance_route": "MAINT-R4-S002",
         "public_route": "PUBLIC-R4-S002",
         "emergency_route": "EMERGENCY-R4-S002",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S002",
+        "dependency_list": [
+          "SPINE-01",
+          "PLATFORM-R4-S002"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "ink pump flood and belt jam"
+          "boiler pressure route split"
         ],
         "repair_clearance": "CLEARANCE-R4-S002"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S002",
-        "identity_name": "Rotating Print Cylinder",
+        "identity_seed": 2295971952681180722,
+        "identity_name": "Suspended Communal Boiler",
         "district_family": "Press Ring",
         "cultural_theme": "public utilities and contested commerce",
-        "historical_origin": "Ring 4 expansion record 18",
+        "historical_origin": "Ring 4 expansion record 20",
         "dominant_profession": "press ring",
         "social_class": "Bourgeoisie",
-        "architectural_language": "terraced printworks",
-        "primary_landmark": "rotating print cylinder",
+        "architectural_language": "red-brick thermal courts",
+        "primary_landmark": "suspended communal boiler",
         "secondary_landmark": "Press Ring service chronometer 2",
-        "street_topology": "radial alley spiral",
+        "street_topology": "thermal courtyard loop",
         "layout_shape": [
           1,
-          2,
-          2,
-          4
+          3,
+          4,
+          6
         ],
-        "vertical_profile": "terraced midrise",
-        "mechanical_signature": "reciprocating press shafts",
-        "particle_signature": "low Particle noise",
-        "lighting_signature": "brass lumen phase 2",
-        "sound_signature": "mechanical cadence 2",
-        "weather_exposure": "shielded exposure band 2",
-        "local_hazard": "paper dust ignition",
-        "security_style": "civil patrol and censors",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N0"
+            ]
+          ]
+        },
+        "vertical_profile": "sunken residential",
+        "mechanical_signature": "counterweighted heat towers",
+        "torque_behavior": "torque phase 4",
+        "particle_signature": "thermal mass offset",
+        "lighting_signature": "brass lumen phase 4",
+        "sound_signature": "mechanical cadence 4",
+        "weather_exposure": "shielded exposure band 1",
+        "local_hazard": "steam pressure rupture",
+        "security_style": "neighborhood watch",
         "public_activity": "Press Ring public cycle",
-        "black_market_activity": "unlicensed exchange route 2",
-        "daily_schedule": "work cycle offset minute 8",
-        "movement_phase_behavior": "route shift pattern 2",
-        "primary_gameplay_route": "roofline to press belts",
-        "secondary_gameplay_route": "maintenance bypass 2",
-        "parkour_signature": "momentum chain 2",
-        "combat_signature": "cover geometry 2",
-        "stealth_signature": "machine shadow path 2",
-        "loot_signature": "Press Ring component cache 2",
-        "failure_signature": "ink pump flood and belt jam",
-        "repair_signature": "service clearance sequence 2",
-        "narrative_hook": "Disengagement ledger fragment 2",
+        "black_market_activity": "unlicensed exchange route 4",
+        "daily_schedule": "work cycle offset minute 14",
+        "movement_phase_behavior": "route shift pattern 4",
+        "movement_window_opportunity": "alignment window 4",
+        "primary_gameplay_route": "boiler trench to bath roof",
+        "secondary_gameplay_route": "maintenance bypass 4",
+        "parkour_signature": "momentum chain 4",
+        "combat_signature": "cover geometry 4",
+        "stealth_signature": "machine shadow path 4",
+        "loot_signature": "Press Ring component cache 4",
+        "failure_signature": "boiler pressure route split",
+        "repair_signature": "service clearance sequence 4",
+        "narrative_hook": "Disengagement ledger fragment 4",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 2",
-        "silhouette_profile": "clock profile 2"
+        "color_material_palette": "oxidized brass palette 4",
+        "silhouette_profile": "clock profile 4",
+        "tags": [
+          "press_ring",
+          "quarter_1",
+          "identity_3209"
+        ],
+        "landmark_tags": [
+          "suspended",
+          "counterweighted"
+        ]
       }
     },
     {
@@ -200,59 +438,169 @@
         "id": "CELL-R4-S003",
         "structural_platform": "PLATFORM-R4-S003",
         "torque_input": "SPINE-01/TORQUE/R4-S003",
+        "torque_output": "R4-S003/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S003",
         "particle_input": "SPINE-01/PARTICLE/R4-S003",
+        "particle_output": "R4-S003/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S003",
         "locking_clutch": "CLUTCH-R4-S003",
         "maintenance_route": "MAINT-R4-S003",
         "public_route": "PUBLIC-R4-S003",
         "emergency_route": "EMERGENCY-R4-S003",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S003",
+        "dependency_list": [
+          "SPINE-01",
+          "PLATFORM-R4-S003"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "magnetic crate avalanche"
+          "floor oscillation overload"
         ],
         "repair_clearance": "CLEARANCE-R4-S003"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S003",
-        "identity_name": "Folding Spice Clock",
+        "identity_seed": 9247797476573518923,
+        "identity_name": "Oscillating Guild Observatory",
         "district_family": "Brass Bazaar",
         "cultural_theme": "public utilities and contested commerce",
-        "historical_origin": "Ring 4 expansion record 19",
+        "historical_origin": "Ring 4 expansion record 21",
         "dominant_profession": "brass bazaar",
         "social_class": "Bourgeoisie",
-        "architectural_language": "folding bazaar frames",
-        "primary_landmark": "folding spice clock",
+        "architectural_language": "brass truss ateliers",
+        "primary_landmark": "oscillating guild observatory",
         "secondary_landmark": "Brass Bazaar service chronometer 3",
-        "street_topology": "folding market grid",
+        "street_topology": "split-level gear fan",
         "layout_shape": [
-          1,
           2,
           3,
-          5
+          4,
+          7
         ],
-        "vertical_profile": "layered canopy",
-        "mechanical_signature": "retractable market lanes",
-        "particle_signature": "magnetic price tags",
-        "lighting_signature": "brass lumen phase 3",
-        "sound_signature": "mechanical cadence 3",
-        "weather_exposure": "shielded exposure band 3",
-        "local_hazard": "magnetic cargo surge",
-        "security_style": "merchant bond guards",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N0"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ]
+          ]
+        },
+        "vertical_profile": "cantilevered midrise",
+        "mechanical_signature": "oscillating workshop floors",
+        "torque_behavior": "torque phase 5",
+        "particle_signature": "inertial tool suspension",
+        "lighting_signature": "brass lumen phase 5",
+        "sound_signature": "mechanical cadence 5",
+        "weather_exposure": "shielded exposure band 2",
+        "local_hazard": "tool rack oscillation",
+        "security_style": "apprentice checkpoint",
         "public_activity": "Brass Bazaar public cycle",
-        "black_market_activity": "unlicensed exchange route 3",
-        "daily_schedule": "work cycle offset minute 11",
-        "movement_phase_behavior": "route shift pattern 3",
-        "primary_gameplay_route": "stall canopy to cargo rail",
-        "secondary_gameplay_route": "maintenance bypass 3",
-        "parkour_signature": "momentum chain 3",
-        "combat_signature": "cover geometry 3",
-        "stealth_signature": "machine shadow path 3",
-        "loot_signature": "Brass Bazaar component cache 3",
-        "failure_signature": "magnetic crate avalanche",
-        "repair_signature": "service clearance sequence 3",
-        "narrative_hook": "Disengagement ledger fragment 3",
+        "black_market_activity": "unlicensed exchange route 5",
+        "daily_schedule": "work cycle offset minute 17",
+        "movement_phase_behavior": "route shift pattern 5",
+        "movement_window_opportunity": "alignment window 5",
+        "primary_gameplay_route": "tool gantry to observatory",
+        "secondary_gameplay_route": "maintenance bypass 5",
+        "parkour_signature": "momentum chain 5",
+        "combat_signature": "cover geometry 5",
+        "stealth_signature": "machine shadow path 5",
+        "loot_signature": "Brass Bazaar component cache 5",
+        "failure_signature": "floor oscillation overload",
+        "repair_signature": "service clearance sequence 5",
+        "narrative_hook": "Disengagement ledger fragment 5",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 3",
-        "silhouette_profile": "clock profile 3"
+        "color_material_palette": "oxidized brass palette 5",
+        "silhouette_profile": "clock profile 5",
+        "tags": [
+          "brass_bazaar",
+          "quarter_1",
+          "identity_5293"
+        ],
+        "landmark_tags": [
+          "oscillating",
+          "oscillating"
+        ]
       }
     },
     {
@@ -264,59 +612,175 @@
         "id": "CELL-R4-S004",
         "structural_platform": "PLATFORM-R4-S004",
         "torque_input": "SPINE-01/TORQUE/R4-S004",
+        "torque_output": "R4-S004/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S004",
         "particle_input": "SPINE-01/PARTICLE/R4-S004",
+        "particle_output": "R4-S004/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S004",
         "locking_clutch": "CLUTCH-R4-S004",
         "maintenance_route": "MAINT-R4-S004",
         "public_route": "PUBLIC-R4-S004",
         "emergency_route": "EMERGENCY-R4-S004",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S004",
+        "dependency_list": [
+          "SPINE-01",
+          "PLATFORM-R4-S004"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "boiler pressure route split"
+          "archive plate seizure"
         ],
         "repair_clearance": "CLEARANCE-R4-S004"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S004",
-        "identity_name": "Suspended Communal Boiler",
+        "identity_seed": 2434100975722613704,
+        "identity_name": "Ink-Pressure Bell",
         "district_family": "Machinist Guild",
         "cultural_theme": "public utilities and contested commerce",
-        "historical_origin": "Ring 4 expansion record 20",
+        "historical_origin": "Ring 4 expansion record 22",
         "dominant_profession": "machinist guild",
         "social_class": "Bourgeoisie",
-        "architectural_language": "red-brick thermal courts",
-        "primary_landmark": "suspended communal boiler",
+        "architectural_language": "stacked paper vaults",
+        "primary_landmark": "ink-pressure bell",
         "secondary_landmark": "Machinist Guild service chronometer 4",
-        "street_topology": "thermal courtyard loop",
+        "street_topology": "offset archive braid",
         "layout_shape": [
           1,
-          3,
           4,
-          6
+          5,
+          7
         ],
-        "vertical_profile": "sunken residential",
-        "mechanical_signature": "counterweighted heat towers",
-        "particle_signature": "thermal mass offset",
-        "lighting_signature": "brass lumen phase 4",
-        "sound_signature": "mechanical cadence 4",
-        "weather_exposure": "shielded exposure band 1",
-        "local_hazard": "steam pressure rupture",
-        "security_style": "neighborhood watch",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7",
+            "N8"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ]
+          ]
+        },
+        "vertical_profile": "stacked narrow towers",
+        "mechanical_signature": "sliding archive plates",
+        "torque_behavior": "torque phase 6",
+        "particle_signature": "masked conduit pulses",
+        "lighting_signature": "brass lumen phase 6",
+        "sound_signature": "mechanical cadence 6",
+        "weather_exposure": "shielded exposure band 3",
+        "local_hazard": "ink pump flooding",
+        "security_style": "archive inspectors",
         "public_activity": "Machinist Guild public cycle",
-        "black_market_activity": "unlicensed exchange route 4",
-        "daily_schedule": "work cycle offset minute 14",
-        "movement_phase_behavior": "route shift pattern 4",
-        "primary_gameplay_route": "boiler trench to bath roof",
-        "secondary_gameplay_route": "maintenance bypass 4",
-        "parkour_signature": "momentum chain 4",
-        "combat_signature": "cover geometry 4",
-        "stealth_signature": "machine shadow path 4",
-        "loot_signature": "Machinist Guild component cache 4",
-        "failure_signature": "boiler pressure route split",
-        "repair_signature": "service clearance sequence 4",
-        "narrative_hook": "Disengagement ledger fragment 4",
+        "black_market_activity": "unlicensed exchange route 6",
+        "daily_schedule": "work cycle offset minute 20",
+        "movement_phase_behavior": "route shift pattern 6",
+        "movement_window_opportunity": "alignment window 6",
+        "primary_gameplay_route": "archive slot to bell frame",
+        "secondary_gameplay_route": "maintenance bypass 6",
+        "parkour_signature": "momentum chain 6",
+        "combat_signature": "cover geometry 6",
+        "stealth_signature": "machine shadow path 6",
+        "loot_signature": "Machinist Guild component cache 6",
+        "failure_signature": "archive plate seizure",
+        "repair_signature": "service clearance sequence 6",
+        "narrative_hook": "Disengagement ledger fragment 6",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 4",
-        "silhouette_profile": "clock profile 4"
+        "color_material_palette": "oxidized brass palette 6",
+        "silhouette_profile": "clock profile 6",
+        "tags": [
+          "machinist_guild",
+          "quarter_1",
+          "identity_3365"
+        ],
+        "landmark_tags": [
+          "ink-pressure",
+          "sliding"
+        ]
       }
     },
     {
@@ -328,59 +792,193 @@
         "id": "CELL-R4-S005",
         "structural_platform": "PLATFORM-R4-S005",
         "torque_input": "SPINE-02/TORQUE/R4-S005",
+        "torque_output": "R4-S005/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S005",
         "particle_input": "SPINE-02/PARTICLE/R4-S005",
+        "particle_output": "R4-S005/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S005",
         "locking_clutch": "CLUTCH-R4-S005",
         "maintenance_route": "MAINT-R4-S005",
         "public_route": "PUBLIC-R4-S005",
         "emergency_route": "EMERGENCY-R4-S005",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S005",
+        "dependency_list": [
+          "SPINE-02",
+          "PLATFORM-R4-S005"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "floor oscillation overload"
+          "market bridge misalignment"
         ],
         "repair_clearance": "CLEARANCE-R4-S005"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S005",
-        "identity_name": "Oscillating Guild Observatory",
+        "identity_seed": 18030949264927317546,
+        "identity_name": "Telescoping Auction Mast",
         "district_family": "Citizen Slumber",
         "cultural_theme": "independent publishing and covert engineering",
-        "historical_origin": "Ring 4 expansion record 21",
+        "historical_origin": "Ring 4 expansion record 23",
         "dominant_profession": "citizen slumber",
         "social_class": "Bourgeoisie",
-        "architectural_language": "brass truss ateliers",
-        "primary_landmark": "oscillating guild observatory",
+        "architectural_language": "telescoping market halls",
+        "primary_landmark": "telescoping auction mast",
         "secondary_landmark": "Citizen Slumber service chronometer 5",
-        "street_topology": "split-level gear fan",
+        "street_topology": "telescoping arcade chain",
         "layout_shape": [
           2,
-          3,
           4,
-          7
+          6,
+          9
         ],
-        "vertical_profile": "cantilevered midrise",
-        "mechanical_signature": "oscillating workshop floors",
-        "particle_signature": "inertial tool suspension",
-        "lighting_signature": "brass lumen phase 5",
-        "sound_signature": "mechanical cadence 5",
-        "weather_exposure": "shielded exposure band 2",
-        "local_hazard": "tool rack oscillation",
-        "security_style": "apprentice checkpoint",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7",
+            "N8",
+            "N9"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N9",
+              "N0"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7",
+            "N8"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N0"
+            ]
+          ]
+        },
+        "vertical_profile": "vaulted high market",
+        "mechanical_signature": "telescoping vendor bridges",
+        "torque_behavior": "torque phase 7",
+        "particle_signature": "frictionless cargo rails",
+        "lighting_signature": "brass lumen phase 7",
+        "sound_signature": "mechanical cadence 7",
+        "weather_exposure": "shielded exposure band 1",
+        "local_hazard": "collapsing vendor bridge",
+        "security_style": "auction automata",
         "public_activity": "Citizen Slumber public cycle",
-        "black_market_activity": "unlicensed exchange route 5",
-        "daily_schedule": "work cycle offset minute 17",
-        "movement_phase_behavior": "route shift pattern 5",
-        "primary_gameplay_route": "tool gantry to observatory",
-        "secondary_gameplay_route": "maintenance bypass 5",
-        "parkour_signature": "momentum chain 5",
-        "combat_signature": "cover geometry 5",
-        "stealth_signature": "machine shadow path 5",
-        "loot_signature": "Citizen Slumber component cache 5",
-        "failure_signature": "floor oscillation overload",
-        "repair_signature": "service clearance sequence 5",
-        "narrative_hook": "Disengagement ledger fragment 5",
+        "black_market_activity": "unlicensed exchange route 7",
+        "daily_schedule": "work cycle offset minute 23",
+        "movement_phase_behavior": "route shift pattern 7",
+        "movement_window_opportunity": "alignment window 7",
+        "primary_gameplay_route": "vendor bridge to auction mast",
+        "secondary_gameplay_route": "maintenance bypass 7",
+        "parkour_signature": "momentum chain 7",
+        "combat_signature": "cover geometry 7",
+        "stealth_signature": "machine shadow path 7",
+        "loot_signature": "Citizen Slumber component cache 7",
+        "failure_signature": "market bridge misalignment",
+        "repair_signature": "service clearance sequence 7",
+        "narrative_hook": "Disengagement ledger fragment 7",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 5",
-        "silhouette_profile": "clock profile 5"
+        "color_material_palette": "oxidized brass palette 7",
+        "silhouette_profile": "clock profile 7",
+        "tags": [
+          "citizen_slumber",
+          "quarter_2",
+          "identity_8849"
+        ],
+        "landmark_tags": [
+          "telescoping",
+          "telescoping"
+        ]
       }
     },
     {
@@ -392,59 +990,195 @@
         "id": "CELL-R4-S006",
         "structural_platform": "PLATFORM-R4-S006",
         "torque_input": "SPINE-02/TORQUE/R4-S006",
+        "torque_output": "R4-S006/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S006",
         "particle_input": "SPINE-02/PARTICLE/R4-S006",
+        "particle_output": "R4-S006/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S006",
         "locking_clutch": "CLUTCH-R4-S006",
         "maintenance_route": "MAINT-R4-S006",
         "public_route": "PUBLIC-R4-S006",
         "emergency_route": "EMERGENCY-R4-S006",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S006",
+        "dependency_list": [
+          "SPINE-02",
+          "PLATFORM-R4-S006"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "archive plate seizure"
+          "water clock counterweight runaway"
         ],
         "repair_clearance": "CLEARANCE-R4-S006"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S006",
-        "identity_name": "Ink-Pressure Bell",
+        "identity_seed": 3529576297705939589,
+        "identity_name": "Inverted Water Clock",
         "district_family": "Brass Bazaar",
         "cultural_theme": "independent publishing and covert engineering",
-        "historical_origin": "Ring 4 expansion record 22",
+        "historical_origin": "Ring 4 expansion record 24",
         "dominant_profession": "brass bazaar",
         "social_class": "Bourgeoisie",
-        "architectural_language": "stacked paper vaults",
-        "primary_landmark": "ink-pressure bell",
+        "architectural_language": "counterweighted bath towers",
+        "primary_landmark": "inverted water clock",
         "secondary_landmark": "Brass Bazaar service chronometer 6",
-        "street_topology": "offset archive braid",
+        "street_topology": "counterweight terrace switchback",
         "layout_shape": [
-          1,
-          4,
+          3,
           5,
-          7
+          7,
+          11
         ],
-        "vertical_profile": "stacked narrow towers",
-        "mechanical_signature": "sliding archive plates",
-        "particle_signature": "masked conduit pulses",
-        "lighting_signature": "brass lumen phase 6",
-        "sound_signature": "mechanical cadence 6",
-        "weather_exposure": "shielded exposure band 3",
-        "local_hazard": "ink pump flooding",
-        "security_style": "archive inspectors",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7",
+            "N8",
+            "N9",
+            "N10"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ],
+            [
+              "N9",
+              "N10"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7",
+            "N8",
+            "N9"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ],
+            [
+              "N4",
+              "N5"
+            ],
+            [
+              "N5",
+              "N6"
+            ],
+            [
+              "N6",
+              "N7"
+            ],
+            [
+              "N7",
+              "N8"
+            ],
+            [
+              "N8",
+              "N9"
+            ]
+          ]
+        },
+        "vertical_profile": "descending bath terraces",
+        "mechanical_signature": "inverted water elevators",
+        "torque_behavior": "torque phase 8",
+        "particle_signature": "chrono-stable water columns",
+        "lighting_signature": "brass lumen phase 8",
+        "sound_signature": "mechanical cadence 8",
+        "weather_exposure": "shielded exposure band 2",
+        "local_hazard": "counterweight runaway",
+        "security_style": "utility wardens",
         "public_activity": "Brass Bazaar public cycle",
-        "black_market_activity": "unlicensed exchange route 6",
-        "daily_schedule": "work cycle offset minute 20",
-        "movement_phase_behavior": "route shift pattern 6",
-        "primary_gameplay_route": "archive slot to bell frame",
-        "secondary_gameplay_route": "maintenance bypass 6",
-        "parkour_signature": "momentum chain 6",
-        "combat_signature": "cover geometry 6",
-        "stealth_signature": "machine shadow path 6",
-        "loot_signature": "Brass Bazaar component cache 6",
-        "failure_signature": "archive plate seizure",
-        "repair_signature": "service clearance sequence 6",
-        "narrative_hook": "Disengagement ledger fragment 6",
+        "black_market_activity": "unlicensed exchange route 8",
+        "daily_schedule": "work cycle offset minute 26",
+        "movement_phase_behavior": "route shift pattern 8",
+        "movement_window_opportunity": "alignment window 8",
+        "primary_gameplay_route": "water lift to terrace vents",
+        "secondary_gameplay_route": "maintenance bypass 8",
+        "parkour_signature": "momentum chain 8",
+        "combat_signature": "cover geometry 8",
+        "stealth_signature": "machine shadow path 8",
+        "loot_signature": "Brass Bazaar component cache 8",
+        "failure_signature": "water clock counterweight runaway",
+        "repair_signature": "service clearance sequence 8",
+        "narrative_hook": "Disengagement ledger fragment 8",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 6",
-        "silhouette_profile": "clock profile 6"
+        "color_material_palette": "oxidized brass palette 8",
+        "silhouette_profile": "clock profile 8",
+        "tags": [
+          "brass_bazaar",
+          "quarter_2",
+          "identity_3498"
+        ],
+        "landmark_tags": [
+          "inverted",
+          "inverted"
+        ]
       }
     },
     {
@@ -456,59 +1190,133 @@
         "id": "CELL-R4-S007",
         "structural_platform": "PLATFORM-R4-S007",
         "torque_input": "SPINE-02/TORQUE/R4-S007",
+        "torque_output": "R4-S007/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S007",
         "particle_input": "SPINE-02/PARTICLE/R4-S007",
+        "particle_output": "R4-S007/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S007",
         "locking_clutch": "CLUTCH-R4-S007",
         "maintenance_route": "MAINT-R4-S007",
         "public_route": "PUBLIC-R4-S007",
         "emergency_route": "EMERGENCY-R4-S007",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S007",
+        "dependency_list": [
+          "SPINE-02",
+          "PLATFORM-R4-S007"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "market bridge misalignment"
+          "crane lock cascade"
         ],
         "repair_clearance": "CLEARANCE-R4-S007"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S007",
-        "identity_name": "Telescoping Auction Mast",
+        "identity_seed": 6634954238227140692,
+        "identity_name": "Walking Calibration Crane",
         "district_family": "Machinist Guild",
         "cultural_theme": "independent publishing and covert engineering",
-        "historical_origin": "Ring 4 expansion record 23",
+        "historical_origin": "Ring 4 expansion record 17",
         "dominant_profession": "machinist guild",
         "social_class": "Bourgeoisie",
-        "architectural_language": "telescoping market halls",
-        "primary_landmark": "telescoping auction mast",
+        "architectural_language": "riveted gothic arcades",
+        "primary_landmark": "walking calibration crane",
         "secondary_landmark": "Machinist Guild service chronometer 7",
-        "street_topology": "telescoping arcade chain",
+        "street_topology": "radial workshop ladder",
         "layout_shape": [
+          1,
+          1,
           2,
-          4,
-          6,
-          9
+          3
         ],
-        "vertical_profile": "vaulted high market",
-        "mechanical_signature": "telescoping vendor bridges",
-        "particle_signature": "frictionless cargo rails",
-        "lighting_signature": "brass lumen phase 7",
-        "sound_signature": "mechanical cadence 7",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N0"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N0"
+            ]
+          ]
+        },
+        "vertical_profile": "stepped lowrise",
+        "mechanical_signature": "walking cranes",
+        "torque_behavior": "torque phase 1",
+        "particle_signature": "binding sparks",
+        "lighting_signature": "brass lumen phase 1",
+        "sound_signature": "mechanical cadence 1",
         "weather_exposure": "shielded exposure band 1",
-        "local_hazard": "collapsing vendor bridge",
-        "security_style": "auction automata",
+        "local_hazard": "crane sweep",
+        "security_style": "guild sentries",
         "public_activity": "Machinist Guild public cycle",
-        "black_market_activity": "unlicensed exchange route 7",
-        "daily_schedule": "work cycle offset minute 23",
-        "movement_phase_behavior": "route shift pattern 7",
-        "primary_gameplay_route": "vendor bridge to auction mast",
-        "secondary_gameplay_route": "maintenance bypass 7",
-        "parkour_signature": "momentum chain 7",
-        "combat_signature": "cover geometry 7",
-        "stealth_signature": "machine shadow path 7",
-        "loot_signature": "Machinist Guild component cache 7",
-        "failure_signature": "market bridge misalignment",
-        "repair_signature": "service clearance sequence 7",
-        "narrative_hook": "Disengagement ledger fragment 7",
+        "black_market_activity": "unlicensed exchange route 1",
+        "daily_schedule": "work cycle offset minute 5",
+        "movement_phase_behavior": "route shift pattern 1",
+        "movement_window_opportunity": "alignment window 1",
+        "primary_gameplay_route": "crane arm to gear loft",
+        "secondary_gameplay_route": "maintenance bypass 1",
+        "parkour_signature": "momentum chain 1",
+        "combat_signature": "cover geometry 1",
+        "stealth_signature": "machine shadow path 1",
+        "loot_signature": "Machinist Guild component cache 1",
+        "failure_signature": "crane lock cascade",
+        "repair_signature": "service clearance sequence 1",
+        "narrative_hook": "Disengagement ledger fragment 1",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 7",
-        "silhouette_profile": "clock profile 7"
+        "color_material_palette": "oxidized brass palette 1",
+        "silhouette_profile": "clock profile 1",
+        "tags": [
+          "machinist_guild",
+          "quarter_2",
+          "identity_1060"
+        ],
+        "landmark_tags": [
+          "walking",
+          "walking"
+        ]
       }
     },
     {
@@ -520,60 +1328,1283 @@
         "id": "CELL-R4-S008",
         "structural_platform": "PLATFORM-R4-S008",
         "torque_input": "SPINE-02/TORQUE/R4-S008",
+        "torque_output": "R4-S008/TORQUE/LOCAL",
+        "torque_junction": "TORQUE-JUNCTION-R4-S008",
         "particle_input": "SPINE-02/PARTICLE/R4-S008",
+        "particle_output": "R4-S008/PARTICLE/LOCAL",
+        "particle_junction": "PARTICLE-JUNCTION-R4-S008",
         "locking_clutch": "CLUTCH-R4-S008",
         "maintenance_route": "MAINT-R4-S008",
         "public_route": "PUBLIC-R4-S008",
         "emergency_route": "EMERGENCY-R4-S008",
+        "damage_boundary": "DAMAGE-BOUNDARY-R4-S008",
+        "dependency_list": [
+          "SPINE-02",
+          "PLATFORM-R4-S008"
+        ],
+        "construction_sequence": [
+          "structural_platform",
+          "torque_junction",
+          "particle_junction",
+          "route_clearance"
+        ],
         "failure_states": [
           "torque_starvation",
-          "water clock counterweight runaway"
+          "ink pump flood and belt jam"
         ],
         "repair_clearance": "CLEARANCE-R4-S008"
       },
       "identity": {
         "identity_id": "IDENTITY-R4-S008",
-        "identity_name": "Inverted Water Clock",
+        "identity_seed": 11295583038273450483,
+        "identity_name": "Rotating Print Cylinder",
         "district_family": "Press Ring",
         "cultural_theme": "independent publishing and covert engineering",
-        "historical_origin": "Ring 4 expansion record 24",
+        "historical_origin": "Ring 4 expansion record 18",
         "dominant_profession": "press ring",
         "social_class": "Bourgeoisie",
-        "architectural_language": "counterweighted bath towers",
-        "primary_landmark": "inverted water clock",
+        "architectural_language": "terraced printworks",
+        "primary_landmark": "rotating print cylinder",
         "secondary_landmark": "Press Ring service chronometer 8",
-        "street_topology": "counterweight terrace switchback",
+        "street_topology": "radial alley spiral",
         "layout_shape": [
-          3,
-          5,
-          7,
-          11
+          1,
+          2,
+          2,
+          4
         ],
-        "vertical_profile": "descending bath terraces",
-        "mechanical_signature": "inverted water elevators",
-        "particle_signature": "chrono-stable water columns",
-        "lighting_signature": "brass lumen phase 8",
-        "sound_signature": "mechanical cadence 8",
+        "street_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ],
+            [
+              "N3",
+              "N4"
+            ]
+          ]
+        },
+        "traversal_graph": {
+          "nodes": [
+            "N0",
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "edges": [
+            [
+              "N0",
+              "N1"
+            ],
+            [
+              "N1",
+              "N2"
+            ],
+            [
+              "N2",
+              "N3"
+            ]
+          ]
+        },
+        "vertical_profile": "terraced midrise",
+        "mechanical_signature": "reciprocating press shafts",
+        "torque_behavior": "torque phase 2",
+        "particle_signature": "low Particle noise",
+        "lighting_signature": "brass lumen phase 2",
+        "sound_signature": "mechanical cadence 2",
         "weather_exposure": "shielded exposure band 2",
-        "local_hazard": "counterweight runaway",
-        "security_style": "utility wardens",
+        "local_hazard": "paper dust ignition",
+        "security_style": "civil patrol and censors",
         "public_activity": "Press Ring public cycle",
-        "black_market_activity": "unlicensed exchange route 8",
-        "daily_schedule": "work cycle offset minute 26",
-        "movement_phase_behavior": "route shift pattern 8",
-        "primary_gameplay_route": "water lift to terrace vents",
-        "secondary_gameplay_route": "maintenance bypass 8",
-        "parkour_signature": "momentum chain 8",
-        "combat_signature": "cover geometry 8",
-        "stealth_signature": "machine shadow path 8",
-        "loot_signature": "Press Ring component cache 8",
-        "failure_signature": "water clock counterweight runaway",
-        "repair_signature": "service clearance sequence 8",
-        "narrative_hook": "Disengagement ledger fragment 8",
+        "black_market_activity": "unlicensed exchange route 2",
+        "daily_schedule": "work cycle offset minute 8",
+        "movement_phase_behavior": "route shift pattern 2",
+        "movement_window_opportunity": "alignment window 2",
+        "primary_gameplay_route": "roofline to press belts",
+        "secondary_gameplay_route": "maintenance bypass 2",
+        "parkour_signature": "momentum chain 2",
+        "combat_signature": "cover geometry 2",
+        "stealth_signature": "machine shadow path 2",
+        "loot_signature": "Press Ring component cache 2",
+        "failure_signature": "ink pump flood and belt jam",
+        "repair_signature": "service clearance sequence 2",
+        "narrative_hook": "Disengagement ledger fragment 2",
         "faction_presence": "Independent Guilds",
-        "color_material_palette": "oxidized brass palette 8",
-        "silhouette_profile": "clock profile 8"
+        "color_material_palette": "oxidized brass palette 2",
+        "silhouette_profile": "clock profile 2",
+        "tags": [
+          "press_ring",
+          "quarter_2",
+          "identity_3014"
+        ],
+        "landmark_tags": [
+          "rotating",
+          "reciprocating"
+        ]
       }
     }
-  ]
+  ],
+  "torque_graph": {
+    "kind": "torque",
+    "nodes": [
+      "CORE-001",
+      "SPINE-01",
+      "SPINE-02",
+      "CELL-R4-S001",
+      "CELL-R4-S002",
+      "CELL-R4-S003",
+      "CELL-R4-S004",
+      "CELL-R4-S005",
+      "CELL-R4-S006",
+      "CELL-R4-S007",
+      "CELL-R4-S008",
+      "R4-S001",
+      "R4-S002",
+      "R4-S003",
+      "R4-S004",
+      "R4-S005",
+      "R4-S006",
+      "R4-S007",
+      "R4-S008"
+    ],
+    "edges": [
+      {
+        "source": "CORE-001",
+        "target": "SPINE-01",
+        "capacity": 400.0,
+        "load": 200.0,
+        "backup": false
+      },
+      {
+        "source": "CORE-001",
+        "target": "SPINE-02",
+        "capacity": 400.0,
+        "load": 200.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S001",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S001",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S001",
+        "target": "R4-S001",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S002",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S002",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S002",
+        "target": "R4-S002",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S003",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S003",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S003",
+        "target": "R4-S003",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S004",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S004",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S004",
+        "target": "R4-S004",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S005",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S005",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S005",
+        "target": "R4-S005",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S006",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S006",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S006",
+        "target": "R4-S006",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S007",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S007",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S007",
+        "target": "R4-S007",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S008",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S008",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S008",
+        "target": "R4-S008",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      }
+    ]
+  },
+  "particle_graph": {
+    "kind": "particle",
+    "nodes": [
+      "CORE-001",
+      "SPINE-01",
+      "SPINE-02",
+      "CELL-R4-S001",
+      "CELL-R4-S002",
+      "CELL-R4-S003",
+      "CELL-R4-S004",
+      "CELL-R4-S005",
+      "CELL-R4-S006",
+      "CELL-R4-S007",
+      "CELL-R4-S008",
+      "R4-S001",
+      "R4-S002",
+      "R4-S003",
+      "R4-S004",
+      "R4-S005",
+      "R4-S006",
+      "R4-S007",
+      "R4-S008"
+    ],
+    "edges": [
+      {
+        "source": "CORE-001",
+        "target": "SPINE-01",
+        "capacity": 300.0,
+        "load": 128.0,
+        "backup": false
+      },
+      {
+        "source": "CORE-001",
+        "target": "SPINE-02",
+        "capacity": 300.0,
+        "load": 128.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S001",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S001",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S001",
+        "target": "R4-S001",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S002",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S002",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S002",
+        "target": "R4-S002",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S003",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S003",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S003",
+        "target": "R4-S003",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S004",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S004",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S004",
+        "target": "R4-S004",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S005",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S005",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S005",
+        "target": "R4-S005",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S006",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S006",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S006",
+        "target": "R4-S006",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S007",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S007",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S007",
+        "target": "R4-S007",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S008",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S008",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S008",
+        "target": "R4-S008",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      }
+    ]
+  },
+  "dependency_graph": {
+    "nodes": [
+      "CORE-001",
+      "SPINE-01",
+      "SPINE-02",
+      "CELL-R4-S001",
+      "CELL-R4-S002",
+      "CELL-R4-S003",
+      "CELL-R4-S004",
+      "CELL-R4-S005",
+      "CELL-R4-S006",
+      "CELL-R4-S007",
+      "CELL-R4-S008",
+      "R4-S001",
+      "R4-S002",
+      "R4-S003",
+      "R4-S004",
+      "R4-S005",
+      "R4-S006",
+      "R4-S007",
+      "R4-S008",
+      "PUBLIC-R4-S001",
+      "MAINT-R4-S001",
+      "EMERGENCY-R4-S001",
+      "PUBLIC-R4-S002",
+      "MAINT-R4-S002",
+      "EMERGENCY-R4-S002",
+      "PUBLIC-R4-S003",
+      "MAINT-R4-S003",
+      "EMERGENCY-R4-S003",
+      "PUBLIC-R4-S004",
+      "MAINT-R4-S004",
+      "EMERGENCY-R4-S004",
+      "PUBLIC-R4-S005",
+      "MAINT-R4-S005",
+      "EMERGENCY-R4-S005",
+      "PUBLIC-R4-S006",
+      "MAINT-R4-S006",
+      "EMERGENCY-R4-S006",
+      "PUBLIC-R4-S007",
+      "MAINT-R4-S007",
+      "EMERGENCY-R4-S007",
+      "PUBLIC-R4-S008",
+      "MAINT-R4-S008",
+      "EMERGENCY-R4-S008"
+    ],
+    "edges": [
+      [
+        "CORE-001",
+        "SPINE-01"
+      ],
+      [
+        "CORE-001",
+        "SPINE-02"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "PUBLIC-R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "MAINT-R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "EMERGENCY-R4-S001"
+      ],
+      [
+        "PUBLIC-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "MAINT-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "EMERGENCY-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "PUBLIC-R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "MAINT-R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "EMERGENCY-R4-S002"
+      ],
+      [
+        "PUBLIC-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "MAINT-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "EMERGENCY-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "PUBLIC-R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "MAINT-R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "EMERGENCY-R4-S003"
+      ],
+      [
+        "PUBLIC-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "MAINT-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "EMERGENCY-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "PUBLIC-R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "MAINT-R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "EMERGENCY-R4-S004"
+      ],
+      [
+        "PUBLIC-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "MAINT-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "EMERGENCY-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "PUBLIC-R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "MAINT-R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "EMERGENCY-R4-S005"
+      ],
+      [
+        "PUBLIC-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "MAINT-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "EMERGENCY-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "PUBLIC-R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "MAINT-R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "EMERGENCY-R4-S006"
+      ],
+      [
+        "PUBLIC-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "MAINT-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "EMERGENCY-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "PUBLIC-R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "MAINT-R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "EMERGENCY-R4-S007"
+      ],
+      [
+        "PUBLIC-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "MAINT-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "EMERGENCY-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "PUBLIC-R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "MAINT-R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "EMERGENCY-R4-S008"
+      ],
+      [
+        "PUBLIC-R4-S008",
+        "R4-S008"
+      ],
+      [
+        "MAINT-R4-S008",
+        "R4-S008"
+      ],
+      [
+        "EMERGENCY-R4-S008",
+        "R4-S008"
+      ]
+    ]
+  },
+  "movement_schedule": {
+    "ring_id": "R4",
+    "repeat_minutes": 60,
+    "placements": [
+      {
+        "sector_id": "R4-S001",
+        "angle_start": 0.0,
+        "angle_end": 45.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S002",
+        "angle_start": 45.0,
+        "angle_end": 90.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S003",
+        "angle_start": 90.0,
+        "angle_end": 135.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S004",
+        "angle_start": 135.0,
+        "angle_end": 180.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S005",
+        "angle_start": 180.0,
+        "angle_end": 225.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S006",
+        "angle_start": 225.0,
+        "angle_end": 270.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S007",
+        "angle_start": 270.0,
+        "angle_end": 315.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S008",
+        "angle_start": 315.0,
+        "angle_end": 360.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      }
+    ],
+    "windows": [
+      {
+        "sector_id": "R4-S001",
+        "movement_offset_seconds": 0,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 3",
+        "runner_opportunity": "alignment window 3"
+      },
+      {
+        "sector_id": "R4-S002",
+        "movement_offset_seconds": 5,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 4",
+        "runner_opportunity": "alignment window 4"
+      },
+      {
+        "sector_id": "R4-S003",
+        "movement_offset_seconds": 10,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 5",
+        "runner_opportunity": "alignment window 5"
+      },
+      {
+        "sector_id": "R4-S004",
+        "movement_offset_seconds": 15,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 6",
+        "runner_opportunity": "alignment window 6"
+      },
+      {
+        "sector_id": "R4-S005",
+        "movement_offset_seconds": 20,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 7",
+        "runner_opportunity": "alignment window 7"
+      },
+      {
+        "sector_id": "R4-S006",
+        "movement_offset_seconds": 25,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 8",
+        "runner_opportunity": "alignment window 8"
+      },
+      {
+        "sector_id": "R4-S007",
+        "movement_offset_seconds": 30,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 1",
+        "runner_opportunity": "alignment window 1"
+      },
+      {
+        "sector_id": "R4-S008",
+        "movement_offset_seconds": 35,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 2",
+        "runner_opportunity": "alignment window 2"
+      }
+    ]
+  },
+  "structural_skeleton": {
+    "nodes": [
+      {
+        "id": "CORE-001",
+        "x": 0.0,
+        "y": 0.0,
+        "fixed": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "SPINE-01",
+        "x": 3.061616997868383e-15,
+        "y": 50.0,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "SPINE-02",
+        "x": -9.184850993605149e-15,
+        "y": -50.0,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S001",
+        "x": 92.38795325112868,
+        "y": 38.268343236508976,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S002",
+        "x": 38.26834323650898,
+        "y": 92.38795325112868,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S003",
+        "x": -38.268343236508976,
+        "y": 92.38795325112868,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S004",
+        "x": -92.38795325112868,
+        "y": 38.26834323650899,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S005",
+        "x": -92.38795325112868,
+        "y": -38.26834323650897,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S006",
+        "x": -38.26834323650895,
+        "y": -92.38795325112868,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S007",
+        "x": 38.268343236509,
+        "y": -92.38795325112866,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S008",
+        "x": 92.38795325112868,
+        "y": -38.268343236508954,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "id": "STRUCT-SPINE-01",
+        "node_i": "CORE-001",
+        "node_j": "SPINE-01",
+        "kind": "beam_column",
+        "area": 0.8,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.2,
+        "capacity": 80000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-SPINE-02",
+        "node_i": "CORE-001",
+        "node_j": "SPINE-02",
+        "kind": "beam_column",
+        "area": 0.8,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.2,
+        "capacity": 80000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S001",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S001",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S002",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S002",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S003",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S003",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S004",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S004",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S005",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S005",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S006",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S006",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S007",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S007",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S008",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S008",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      }
+    ],
+    "load_cases": [
+      {
+        "name": "base",
+        "particle_availability": 0.0,
+        "damage_modifier": 1.0,
+        "nodal_load": 10000.0
+      },
+      {
+        "name": "particle_enhanced",
+        "particle_availability": 1.0,
+        "damage_modifier": 1.0,
+        "nodal_load": 8000.0
+      },
+      {
+        "name": "partial_particle_loss",
+        "particle_availability": 0.5,
+        "damage_modifier": 0.9,
+        "nodal_load": 9000.0
+      },
+      {
+        "name": "complete_particle_loss",
+        "particle_availability": 0.0,
+        "damage_modifier": 0.8,
+        "nodal_load": 10000.0
+      },
+      {
+        "name": "transitional_failure",
+        "particle_availability": 0.25,
+        "damage_modifier": 0.65,
+        "nodal_load": 12000.0
+      }
+    ]
+  }
 }
