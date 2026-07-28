@@ -4,6 +4,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+import httpx
 import pytest
 from pydantic import ValidationError as PydanticValidationError
 
@@ -81,12 +82,12 @@ def test_design_proposal_changes_creative_layer_only() -> None:
         prototype_name="Ollama Prototype",
         quarters=[
             QuarterProposal(
-                name=f"Quarter {index}",
+                name=f"Q{index}",
                 shared_theme=f"theme {index}",
-                shared_landmark=f"landmark {index}",
-                shared_conflict=f"conflict {index}",
+                shared_landmark=f"L{index}",
+                shared_conflict=f"C{index}",
                 shared_torque_concept=f"torque {index}",
-                shared_particle_concept=f"Particle {index}",
+                shared_particle_concept=f"P{index}",
             )
             for index in range(2)
         ],
@@ -177,12 +178,12 @@ def test_ollama_retries_with_solver_feedback(monkeypatch: pytest.MonkeyPatch) ->
         prototype_name="Repaired",
         quarters=[
             QuarterProposal(
-                name=f"Quarter {index}",
-                shared_theme=f"theme {index}",
-                shared_landmark=f"landmark {index}",
-                shared_conflict=f"conflict {index}",
-                shared_torque_concept=f"torque {index}",
-                shared_particle_concept=f"Particle {index}",
+                name=f"Q{index}",
+                shared_theme=f"T{index}",
+                shared_landmark=f"L{index}",
+                shared_conflict=f"C{index}",
+                shared_torque_concept=f"R{index}",
+                shared_particle_concept=f"P{index}",
             )
             for index in range(2)
         ],
@@ -221,7 +222,7 @@ def test_ollama_retries_with_solver_feedback(monkeypatch: pytest.MonkeyPatch) ->
     assert requests[0]["think"] is False
     assert set(requests[0]["format"]["properties"]) == {"p", "q"}
     assert requests[0]["options"]["num_ctx"] == 2048
-    assert requests[0]["options"]["num_predict"] == 96
+    assert requests[0]["options"]["num_predict"] == 64
     assert "QUARTER_IDENTITY_TOO_SIMILAR" in requests[1]["messages"][1]["content"]
 
 
@@ -247,6 +248,24 @@ def test_ollama_falls_back_after_three_invalid_responses(
         "Generate Ring 4 with 8 sectors and 2 spines.", 42
     )
     assert calls == 3
+    assert validate_city(city) == []
+
+
+def test_ollama_falls_back_immediately_after_timeout(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = 0
+
+    def fake_post(*args: object, **kwargs: object) -> object:
+        nonlocal calls
+        calls += 1
+        raise httpx.ReadTimeout("slow local model")
+
+    monkeypatch.setattr("neo_core.ollama.httpx.post", fake_post)
+    city = OllamaPlanner(AppConfig()).plan(
+        "Generate Ring 4 with 8 sectors and 2 spines.", 42
+    )
+    assert calls == 1
     assert validate_city(city) == []
 
 
@@ -397,4 +416,4 @@ def test_all_similarity_components_are_active() -> None:
 def test_qwen_36_27b_is_the_default_model() -> None:
     config = AppConfig()
     assert config.ollama_model == "qwen3.6:27b"
-    assert config.ollama_timeout == 300
+    assert config.ollama_timeout == 240

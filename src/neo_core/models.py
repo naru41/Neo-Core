@@ -212,8 +212,142 @@ class PlanningRequirements(BaseModel):
     seed: int = 42
 
 
+class FlowEdge(BaseModel):
+    source: str
+    target: str
+    capacity: float = Field(gt=0)
+    load: float = Field(ge=0)
+    backup: bool = False
+
+
+class FlowGraph(BaseModel):
+    kind: Literal["torque", "particle"]
+    nodes: list[str] = Field(min_length=2)
+    edges: list[FlowEdge] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_graph(self) -> "FlowGraph":
+        if len(set(self.nodes)) != len(self.nodes):
+            raise ValueError(f"{self.kind} graph node IDs must be unique")
+        node_ids = set(self.nodes)
+        pairs = [(edge.source, edge.target, edge.backup) for edge in self.edges]
+        if any(edge.source not in node_ids or edge.target not in node_ids for edge in self.edges):
+            raise ValueError(f"{self.kind} graph edges must reference declared nodes")
+        if len(set(pairs)) != len(pairs):
+            raise ValueError(f"{self.kind} graph edges must be unique")
+        return self
+
+
+class SectorPlacement(BaseModel):
+    sector_id: SectorId
+    angle_start: float = Field(ge=0, lt=360)
+    angle_end: float = Field(gt=0, le=360)
+    inner_radius: float = Field(gt=0)
+    outer_radius: float = Field(gt=0)
+    collision_clearance: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def validate_bounds(self) -> "SectorPlacement":
+        if self.angle_end <= self.angle_start:
+            raise ValueError("sector angle end must be after start")
+        if self.outer_radius <= self.inner_radius:
+            raise ValueError("sector outer radius must exceed inner radius")
+        return self
+
+
+class MovementWindow(BaseModel):
+    sector_id: SectorId
+    movement_offset_seconds: int = Field(ge=0)
+    warning_minute: int = Field(default=55, ge=0, lt=60)
+    movement_start_minute: int = Field(default=5, ge=0, lt=60)
+    movement_end_minute: int = Field(default=15, ge=0, lt=60)
+    bridge_open_start_minute: int = Field(default=20, ge=0, lt=60)
+    bridge_open_end_minute: int = Field(default=50, ge=0, lt=60)
+    movement_behavior: str
+    runner_opportunity: str
+
+
+class MovementSchedule(BaseModel):
+    ring_id: Literal["R4"] = "R4"
+    repeat_minutes: Literal[60] = 60
+    placements: list[SectorPlacement] = Field(min_length=8, max_length=8)
+    windows: list[MovementWindow] = Field(min_length=8, max_length=8)
+
+
+class StructuralNode(BaseModel):
+    id: str
+    x: float
+    y: float
+    fixed: tuple[bool, bool, bool] = (False, False, False)
+
+
+class StructuralElement(BaseModel):
+    id: str
+    node_i: str
+    node_j: str
+    kind: Literal["beam_column", "truss"] = "beam_column"
+    area: float = Field(gt=0)
+    elastic_modulus: float = Field(gt=0)
+    moment_of_inertia: float = Field(gt=0)
+    capacity: float = Field(gt=0)
+    particle_dependency: bool = True
+
+
+class StructuralLoadCase(BaseModel):
+    name: Literal[
+        "base",
+        "particle_enhanced",
+        "partial_particle_loss",
+        "complete_particle_loss",
+        "transitional_failure",
+    ]
+    particle_availability: float = Field(ge=0, le=1)
+    damage_modifier: float = Field(gt=0, le=1)
+    nodal_load: float = Field(gt=0)
+
+
+class StructuralSkeleton(BaseModel):
+    nodes: list[StructuralNode] = Field(min_length=3)
+    elements: list[StructuralElement] = Field(min_length=2)
+    load_cases: list[StructuralLoadCase] = Field(min_length=5, max_length=5)
+
+    @model_validator(mode="after")
+    def validate_structure(self) -> "StructuralSkeleton":
+        node_ids = [node.id for node in self.nodes]
+        element_ids = [element.id for element in self.elements]
+        if len(set(node_ids)) != len(node_ids):
+            raise ValueError("structural node IDs must be unique")
+        if len(set(element_ids)) != len(element_ids):
+            raise ValueError("structural element IDs must be unique")
+        known = set(node_ids)
+        if any(
+            element.node_i not in known or element.node_j not in known
+            for element in self.elements
+        ):
+            raise ValueError("structural elements must reference declared nodes")
+        return self
+
+
+class StructuralCaseResult(BaseModel):
+    case_name: str
+    node_displacements: dict[str, list[float]]
+    element_forces: dict[str, list[float]]
+    support_reactions: dict[str, list[float]]
+    utilization_ratios: dict[str, float]
+    failed_elements: list[str]
+    unstable_modes: list[str]
+    particle_dependencies: list[str]
+    repair_recommendations: list[str]
+
+
+class StructuralAnalysis(BaseModel):
+    engine: Literal["OpenSeesPy"]
+    engine_version: str
+    cases: list[StructuralCaseResult] = Field(min_length=5, max_length=5)
+
+
 class CitySpec(BaseModel):
-    schema_version: Literal["0.1.0"] = "0.1.0"
+    schema_version: Literal["0.2.0"] = "0.2.0"
     city_name: Literal["Grand Drive"] = "Grand Drive"
     prototype_name: str = "Ring 4 Walkable Prototype"
     seed: int
@@ -223,6 +357,11 @@ class CitySpec(BaseModel):
     spines: list[Spine] = Field(min_length=2, max_length=2)
     quarters: list[Quarter] = Field(min_length=2, max_length=2)
     sectors: list[Sector] = Field(min_length=8, max_length=8)
+    torque_graph: FlowGraph
+    particle_graph: FlowGraph
+    dependency_graph: GraphSignature
+    movement_schedule: MovementSchedule
+    structural_skeleton: StructuralSkeleton
 
     @model_validator(mode="after")
     def validate_integrity(self) -> "CitySpec":
@@ -245,6 +384,15 @@ class CitySpec(BaseModel):
             raise ValueError("Ring spine IDs must match declared spines")
         if self.ring.sector_count != len(sector_ids):
             raise ValueError("Ring sector count must match declared sectors")
+        for items, name in (
+            (self.movement_schedule.placements, "placement"),
+            (self.movement_schedule.windows, "movement window"),
+        ):
+            item_sector_ids = [item.sector_id for item in items]
+            if set(item_sector_ids) != set(sector_ids) or len(set(item_sector_ids)) != len(
+                item_sector_ids
+            ):
+                raise ValueError(f"{name} sector IDs must match declared sectors")
         quarter_sector_ids = [
             sector_id for quarter in self.quarters for sector_id in quarter.sector_ids
         ]

@@ -14,7 +14,7 @@ def parse_requirements(prompt: str, default_seed: int = 42) -> PlanningRequireme
 
     ring = int(number(r"ring\s*(\d+)", 4))
     if ring != 4:
-        raise ValueError("Phase 0-3 supports Ring 4 only")
+        raise ValueError("Phase 0-6 supports Ring 4 only")
     return PlanningRequirements(
         sector_count=number(r"(\d+)(?:[\s-]+prototype)?[\s-]+sectors?", 8),
         spine_count=number(r"(\d+)[\s-]+(?:radial\s+)?spines?", 2),
@@ -23,6 +23,6 @@ def parse_requirements(prompt: str, default_seed: int = 42) -> PlanningRequireme
     )
 
 
-def require_phase3_scope(requirements: PlanningRequirements) -> None:
+def require_prototype_scope(requirements: PlanningRequirements) -> None:
     if requirements.sector_count != 8 or requirements.spine_count != 2:
-        raise ValueError("Phase 3 prototype requires exactly 8 sectors and 2 spines")
+        raise ValueError("Phase 0-6 prototype requires exactly 8 sectors and 2 spines")

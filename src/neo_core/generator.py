@@ -2,20 +2,30 @@ from __future__ import annotations
 
 import hashlib
 import random
+from math import cos, radians, sin
 
 from .models import (
     CitySpec,
     ClockCell,
     DesignProposal,
+    FlowEdge,
+    FlowGraph,
     GraphSignature,
+    MovementSchedule,
+    MovementWindow,
     PlanningRequirements,
     Quarter,
     Ring,
     Sector,
     SectorIdentity,
+    SectorPlacement,
     Spine,
+    StructuralElement,
+    StructuralLoadCase,
+    StructuralNode,
+    StructuralSkeleton,
 )
-from .planning import require_phase3_scope
+from .planning import require_prototype_scope
 
 DISTRICTS = ["Machinist Guild", "Press Ring", "Brass Bazaar", "Citizen Slumber"]
 QUARTERS = [
@@ -138,7 +148,7 @@ def generate_city(
     requirements: PlanningRequirements | None = None,
 ) -> CitySpec:
     requirements = requirements or PlanningRequirements(seed=seed)
-    require_phase3_scope(requirements)
+    require_prototype_scope(requirements)
     seed = requirements.seed
     rng = random.Random(seed)
     quarter_templates = (
@@ -280,18 +290,246 @@ def generate_city(
             )
         )
 
+    torque_sector_load = requirements.torque_budget / 12
+    torque_spine_load = torque_sector_load * 4
+    spines = [
+        Spine(
+            id=f"SPINE-{index + 1:02d}",
+            torque_capacity=torque_sector_load * requirements.sector_count,
+            particle_capacity=300,
+        )
+        for index in range(requirements.spine_count)
+    ]
+    flow_nodes = [
+        "CORE-001",
+        *(spine.id for spine in spines),
+        *(sector.clock_cell.id for sector in sectors),
+        *(sector.id for sector in sectors),
+    ]
+    dependency_nodes = [
+        *flow_nodes,
+        *(
+            route
+            for sector in sectors
+            for route in (
+                sector.clock_cell.public_route,
+                sector.clock_cell.maintenance_route,
+                sector.clock_cell.emergency_route,
+            )
+        ),
+    ]
+    structural_nodes = [
+        StructuralNode(id="CORE-001", x=0, y=0, fixed=(True, True, True)),
+        *[
+            StructuralNode(
+                id=spine.id,
+                x=50 * cos(radians(90 + index * 180)),
+                y=50 * sin(radians(90 + index * 180)),
+            )
+            for index, spine in enumerate(spines)
+        ],
+        *[
+            StructuralNode(
+                id=sector.id,
+                x=100 * cos(radians(index * 45 + 22.5)),
+                y=100 * sin(radians(index * 45 + 22.5)),
+            )
+            for index, sector in enumerate(sectors)
+        ],
+    ]
+
     return CitySpec(
         prototype_name=proposal.prototype_name if proposal else "Ring 4 Walkable Prototype",
         seed=seed,
         ring=generate_ring(requirements),
-        spines=[
-            Spine(
-                id=f"SPINE-{index + 1:02d}",
-                torque_capacity=requirements.torque_budget / requirements.spine_count,
-                particle_capacity=300,
-            )
-            for index in range(requirements.spine_count)
-        ],
+        spines=spines,
         quarters=quarters,
         sectors=sectors,
+        torque_graph=FlowGraph(
+            kind="torque",
+            nodes=flow_nodes,
+            edges=[
+                *[
+                    FlowEdge(
+                        source="CORE-001",
+                        target=spine.id,
+                        capacity=spine.torque_capacity,
+                        load=torque_spine_load,
+                    )
+                    for spine in spines
+                ],
+                *[
+                    edge
+                    for sector in sectors
+                    for edge in (
+                        FlowEdge(
+                            source=sector.spine_id,
+                            target=sector.clock_cell.id,
+                            capacity=torque_sector_load * 1.5,
+                            load=torque_sector_load,
+                        ),
+                        FlowEdge(
+                            source=next(
+                                spine.id for spine in spines if spine.id != sector.spine_id
+                            ),
+                            target=sector.clock_cell.id,
+                            capacity=torque_sector_load,
+                            load=0,
+                            backup=True,
+                        ),
+                        FlowEdge(
+                            source=sector.clock_cell.id,
+                            target=sector.id,
+                            capacity=torque_sector_load * 1.2,
+                            load=torque_sector_load,
+                        ),
+                    )
+                ],
+            ],
+        ),
+        particle_graph=FlowGraph(
+            kind="particle",
+            nodes=flow_nodes,
+            edges=[
+                *[
+                    FlowEdge(
+                        source="CORE-001",
+                        target=spine.id,
+                        capacity=spine.particle_capacity,
+                        load=128,
+                    )
+                    for spine in spines
+                ],
+                *[
+                    edge
+                    for sector in sectors
+                    for edge in (
+                        FlowEdge(
+                            source=sector.spine_id,
+                            target=sector.clock_cell.id,
+                            capacity=48,
+                            load=32,
+                        ),
+                        FlowEdge(
+                            source=next(
+                                spine.id for spine in spines if spine.id != sector.spine_id
+                            ),
+                            target=sector.clock_cell.id,
+                            capacity=32,
+                            load=0,
+                            backup=True,
+                        ),
+                        FlowEdge(
+                            source=sector.clock_cell.id,
+                            target=sector.id,
+                            capacity=40,
+                            load=32,
+                        ),
+                    )
+                ],
+            ],
+        ),
+        dependency_graph=GraphSignature(
+            nodes=dependency_nodes,
+            edges=[
+                *[("CORE-001", spine.id) for spine in spines],
+                *[
+                    edge
+                    for sector in sectors
+                    for edge in (
+                        (sector.spine_id, sector.clock_cell.id),
+                        (sector.clock_cell.id, sector.id),
+                        (sector.clock_cell.id, sector.clock_cell.public_route),
+                        (sector.clock_cell.id, sector.clock_cell.maintenance_route),
+                        (sector.clock_cell.id, sector.clock_cell.emergency_route),
+                        (sector.clock_cell.public_route, sector.id),
+                        (sector.clock_cell.maintenance_route, sector.id),
+                        (sector.clock_cell.emergency_route, sector.id),
+                    )
+                ],
+            ],
+        ),
+        movement_schedule=MovementSchedule(
+            placements=[
+                SectorPlacement(
+                    sector_id=sector.id,
+                    angle_start=index * 45,
+                    angle_end=(index + 1) * 45,
+                    inner_radius=90,
+                    outer_radius=130,
+                    collision_clearance=2,
+                )
+                for index, sector in enumerate(sectors)
+            ],
+            windows=[
+                MovementWindow(
+                    sector_id=sector.id,
+                    movement_offset_seconds=index * 5,
+                    movement_behavior=sector.identity.movement_phase_behavior,
+                    runner_opportunity=sector.identity.movement_window_opportunity,
+                )
+                for index, sector in enumerate(sectors)
+            ],
+        ),
+        structural_skeleton=StructuralSkeleton(
+            nodes=structural_nodes,
+            elements=[
+                *[
+                    StructuralElement(
+                        id=f"STRUCT-{spine.id}",
+                        node_i="CORE-001",
+                        node_j=spine.id,
+                        area=0.8,
+                        elastic_modulus=2.0e11,
+                        moment_of_inertia=0.2,
+                        capacity=8.0e7,
+                    )
+                    for spine in spines
+                ],
+                *[
+                    StructuralElement(
+                        id=f"STRUCT-{sector.id}",
+                        node_i=sector.spine_id,
+                        node_j=sector.id,
+                        area=0.5,
+                        elastic_modulus=2.0e11,
+                        moment_of_inertia=0.1,
+                        capacity=5.0e7,
+                    )
+                    for sector in sectors
+                ],
+            ],
+            load_cases=[
+                StructuralLoadCase(
+                    name="base",
+                    particle_availability=0,
+                    damage_modifier=1,
+                    nodal_load=10_000,
+                ),
+                StructuralLoadCase(
+                    name="particle_enhanced",
+                    particle_availability=1,
+                    damage_modifier=1,
+                    nodal_load=8_000,
+                ),
+                StructuralLoadCase(
+                    name="partial_particle_loss",
+                    particle_availability=0.5,
+                    damage_modifier=0.9,
+                    nodal_load=9_000,
+                ),
+                StructuralLoadCase(
+                    name="complete_particle_loss",
+                    particle_availability=0,
+                    damage_modifier=0.8,
+                    nodal_load=10_000,
+                ),
+                StructuralLoadCase(
+                    name="transitional_failure",
+                    particle_availability=0.25,
+                    damage_modifier=0.65,
+                    nodal_load=12_000,
+                ),
+            ],
+        ),
     )

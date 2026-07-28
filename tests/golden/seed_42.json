@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "city_name": "Grand Drive",
   "prototype_name": "Ring 4 Walkable Prototype",
   "seed": 42,
@@ -26,13 +26,13 @@
     {
       "id": "SPINE-01",
       "core_id": "CORE-001",
-      "torque_capacity": 300.0,
+      "torque_capacity": 400.0,
       "particle_capacity": 300.0
     },
     {
       "id": "SPINE-02",
       "core_id": "CORE-001",
-      "torque_capacity": 300.0,
+      "torque_capacity": 400.0,
       "particle_capacity": 300.0
     }
   ],
@@ -1459,5 +1459,1152 @@
         ]
       }
     }
-  ]
+  ],
+  "torque_graph": {
+    "kind": "torque",
+    "nodes": [
+      "CORE-001",
+      "SPINE-01",
+      "SPINE-02",
+      "CELL-R4-S001",
+      "CELL-R4-S002",
+      "CELL-R4-S003",
+      "CELL-R4-S004",
+      "CELL-R4-S005",
+      "CELL-R4-S006",
+      "CELL-R4-S007",
+      "CELL-R4-S008",
+      "R4-S001",
+      "R4-S002",
+      "R4-S003",
+      "R4-S004",
+      "R4-S005",
+      "R4-S006",
+      "R4-S007",
+      "R4-S008"
+    ],
+    "edges": [
+      {
+        "source": "CORE-001",
+        "target": "SPINE-01",
+        "capacity": 400.0,
+        "load": 200.0,
+        "backup": false
+      },
+      {
+        "source": "CORE-001",
+        "target": "SPINE-02",
+        "capacity": 400.0,
+        "load": 200.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S001",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S001",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S001",
+        "target": "R4-S001",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S002",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S002",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S002",
+        "target": "R4-S002",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S003",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S003",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S003",
+        "target": "R4-S003",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S004",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S004",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S004",
+        "target": "R4-S004",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S005",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S005",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S005",
+        "target": "R4-S005",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S006",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S006",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S006",
+        "target": "R4-S006",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S007",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S007",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S007",
+        "target": "R4-S007",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S008",
+        "capacity": 75.0,
+        "load": 50.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S008",
+        "capacity": 50.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S008",
+        "target": "R4-S008",
+        "capacity": 60.0,
+        "load": 50.0,
+        "backup": false
+      }
+    ]
+  },
+  "particle_graph": {
+    "kind": "particle",
+    "nodes": [
+      "CORE-001",
+      "SPINE-01",
+      "SPINE-02",
+      "CELL-R4-S001",
+      "CELL-R4-S002",
+      "CELL-R4-S003",
+      "CELL-R4-S004",
+      "CELL-R4-S005",
+      "CELL-R4-S006",
+      "CELL-R4-S007",
+      "CELL-R4-S008",
+      "R4-S001",
+      "R4-S002",
+      "R4-S003",
+      "R4-S004",
+      "R4-S005",
+      "R4-S006",
+      "R4-S007",
+      "R4-S008"
+    ],
+    "edges": [
+      {
+        "source": "CORE-001",
+        "target": "SPINE-01",
+        "capacity": 300.0,
+        "load": 128.0,
+        "backup": false
+      },
+      {
+        "source": "CORE-001",
+        "target": "SPINE-02",
+        "capacity": 300.0,
+        "load": 128.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S001",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S001",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S001",
+        "target": "R4-S001",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S002",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S002",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S002",
+        "target": "R4-S002",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S003",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S003",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S003",
+        "target": "R4-S003",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S004",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S004",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S004",
+        "target": "R4-S004",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S005",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S005",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S005",
+        "target": "R4-S005",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S006",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S006",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S006",
+        "target": "R4-S006",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S007",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S007",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S007",
+        "target": "R4-S007",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-02",
+        "target": "CELL-R4-S008",
+        "capacity": 48.0,
+        "load": 32.0,
+        "backup": false
+      },
+      {
+        "source": "SPINE-01",
+        "target": "CELL-R4-S008",
+        "capacity": 32.0,
+        "load": 0.0,
+        "backup": true
+      },
+      {
+        "source": "CELL-R4-S008",
+        "target": "R4-S008",
+        "capacity": 40.0,
+        "load": 32.0,
+        "backup": false
+      }
+    ]
+  },
+  "dependency_graph": {
+    "nodes": [
+      "CORE-001",
+      "SPINE-01",
+      "SPINE-02",
+      "CELL-R4-S001",
+      "CELL-R4-S002",
+      "CELL-R4-S003",
+      "CELL-R4-S004",
+      "CELL-R4-S005",
+      "CELL-R4-S006",
+      "CELL-R4-S007",
+      "CELL-R4-S008",
+      "R4-S001",
+      "R4-S002",
+      "R4-S003",
+      "R4-S004",
+      "R4-S005",
+      "R4-S006",
+      "R4-S007",
+      "R4-S008",
+      "PUBLIC-R4-S001",
+      "MAINT-R4-S001",
+      "EMERGENCY-R4-S001",
+      "PUBLIC-R4-S002",
+      "MAINT-R4-S002",
+      "EMERGENCY-R4-S002",
+      "PUBLIC-R4-S003",
+      "MAINT-R4-S003",
+      "EMERGENCY-R4-S003",
+      "PUBLIC-R4-S004",
+      "MAINT-R4-S004",
+      "EMERGENCY-R4-S004",
+      "PUBLIC-R4-S005",
+      "MAINT-R4-S005",
+      "EMERGENCY-R4-S005",
+      "PUBLIC-R4-S006",
+      "MAINT-R4-S006",
+      "EMERGENCY-R4-S006",
+      "PUBLIC-R4-S007",
+      "MAINT-R4-S007",
+      "EMERGENCY-R4-S007",
+      "PUBLIC-R4-S008",
+      "MAINT-R4-S008",
+      "EMERGENCY-R4-S008"
+    ],
+    "edges": [
+      [
+        "CORE-001",
+        "SPINE-01"
+      ],
+      [
+        "CORE-001",
+        "SPINE-02"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "PUBLIC-R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "MAINT-R4-S001"
+      ],
+      [
+        "CELL-R4-S001",
+        "EMERGENCY-R4-S001"
+      ],
+      [
+        "PUBLIC-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "MAINT-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "EMERGENCY-R4-S001",
+        "R4-S001"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "PUBLIC-R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "MAINT-R4-S002"
+      ],
+      [
+        "CELL-R4-S002",
+        "EMERGENCY-R4-S002"
+      ],
+      [
+        "PUBLIC-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "MAINT-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "EMERGENCY-R4-S002",
+        "R4-S002"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "PUBLIC-R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "MAINT-R4-S003"
+      ],
+      [
+        "CELL-R4-S003",
+        "EMERGENCY-R4-S003"
+      ],
+      [
+        "PUBLIC-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "MAINT-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "EMERGENCY-R4-S003",
+        "R4-S003"
+      ],
+      [
+        "SPINE-01",
+        "CELL-R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "PUBLIC-R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "MAINT-R4-S004"
+      ],
+      [
+        "CELL-R4-S004",
+        "EMERGENCY-R4-S004"
+      ],
+      [
+        "PUBLIC-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "MAINT-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "EMERGENCY-R4-S004",
+        "R4-S004"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "PUBLIC-R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "MAINT-R4-S005"
+      ],
+      [
+        "CELL-R4-S005",
+        "EMERGENCY-R4-S005"
+      ],
+      [
+        "PUBLIC-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "MAINT-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "EMERGENCY-R4-S005",
+        "R4-S005"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "PUBLIC-R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "MAINT-R4-S006"
+      ],
+      [
+        "CELL-R4-S006",
+        "EMERGENCY-R4-S006"
+      ],
+      [
+        "PUBLIC-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "MAINT-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "EMERGENCY-R4-S006",
+        "R4-S006"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "PUBLIC-R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "MAINT-R4-S007"
+      ],
+      [
+        "CELL-R4-S007",
+        "EMERGENCY-R4-S007"
+      ],
+      [
+        "PUBLIC-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "MAINT-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "EMERGENCY-R4-S007",
+        "R4-S007"
+      ],
+      [
+        "SPINE-02",
+        "CELL-R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "PUBLIC-R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "MAINT-R4-S008"
+      ],
+      [
+        "CELL-R4-S008",
+        "EMERGENCY-R4-S008"
+      ],
+      [
+        "PUBLIC-R4-S008",
+        "R4-S008"
+      ],
+      [
+        "MAINT-R4-S008",
+        "R4-S008"
+      ],
+      [
+        "EMERGENCY-R4-S008",
+        "R4-S008"
+      ]
+    ]
+  },
+  "movement_schedule": {
+    "ring_id": "R4",
+    "repeat_minutes": 60,
+    "placements": [
+      {
+        "sector_id": "R4-S001",
+        "angle_start": 0.0,
+        "angle_end": 45.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S002",
+        "angle_start": 45.0,
+        "angle_end": 90.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S003",
+        "angle_start": 90.0,
+        "angle_end": 135.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S004",
+        "angle_start": 135.0,
+        "angle_end": 180.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S005",
+        "angle_start": 180.0,
+        "angle_end": 225.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S006",
+        "angle_start": 225.0,
+        "angle_end": 270.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S007",
+        "angle_start": 270.0,
+        "angle_end": 315.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      },
+      {
+        "sector_id": "R4-S008",
+        "angle_start": 315.0,
+        "angle_end": 360.0,
+        "inner_radius": 90.0,
+        "outer_radius": 130.0,
+        "collision_clearance": 2.0
+      }
+    ],
+    "windows": [
+      {
+        "sector_id": "R4-S001",
+        "movement_offset_seconds": 0,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 3",
+        "runner_opportunity": "alignment window 3"
+      },
+      {
+        "sector_id": "R4-S002",
+        "movement_offset_seconds": 5,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 4",
+        "runner_opportunity": "alignment window 4"
+      },
+      {
+        "sector_id": "R4-S003",
+        "movement_offset_seconds": 10,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 5",
+        "runner_opportunity": "alignment window 5"
+      },
+      {
+        "sector_id": "R4-S004",
+        "movement_offset_seconds": 15,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 6",
+        "runner_opportunity": "alignment window 6"
+      },
+      {
+        "sector_id": "R4-S005",
+        "movement_offset_seconds": 20,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 7",
+        "runner_opportunity": "alignment window 7"
+      },
+      {
+        "sector_id": "R4-S006",
+        "movement_offset_seconds": 25,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 8",
+        "runner_opportunity": "alignment window 8"
+      },
+      {
+        "sector_id": "R4-S007",
+        "movement_offset_seconds": 30,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 1",
+        "runner_opportunity": "alignment window 1"
+      },
+      {
+        "sector_id": "R4-S008",
+        "movement_offset_seconds": 35,
+        "warning_minute": 55,
+        "movement_start_minute": 5,
+        "movement_end_minute": 15,
+        "bridge_open_start_minute": 20,
+        "bridge_open_end_minute": 50,
+        "movement_behavior": "route shift pattern 2",
+        "runner_opportunity": "alignment window 2"
+      }
+    ]
+  },
+  "structural_skeleton": {
+    "nodes": [
+      {
+        "id": "CORE-001",
+        "x": 0.0,
+        "y": 0.0,
+        "fixed": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "SPINE-01",
+        "x": 3.061616997868383e-15,
+        "y": 50.0,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "SPINE-02",
+        "x": -9.184850993605149e-15,
+        "y": -50.0,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S001",
+        "x": 92.38795325112868,
+        "y": 38.268343236508976,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S002",
+        "x": 38.26834323650898,
+        "y": 92.38795325112868,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S003",
+        "x": -38.268343236508976,
+        "y": 92.38795325112868,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S004",
+        "x": -92.38795325112868,
+        "y": 38.26834323650899,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S005",
+        "x": -92.38795325112868,
+        "y": -38.26834323650897,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S006",
+        "x": -38.26834323650895,
+        "y": -92.38795325112868,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S007",
+        "x": 38.268343236509,
+        "y": -92.38795325112866,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "R4-S008",
+        "x": 92.38795325112868,
+        "y": -38.268343236508954,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "id": "STRUCT-SPINE-01",
+        "node_i": "CORE-001",
+        "node_j": "SPINE-01",
+        "kind": "beam_column",
+        "area": 0.8,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.2,
+        "capacity": 80000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-SPINE-02",
+        "node_i": "CORE-001",
+        "node_j": "SPINE-02",
+        "kind": "beam_column",
+        "area": 0.8,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.2,
+        "capacity": 80000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S001",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S001",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S002",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S002",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S003",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S003",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S004",
+        "node_i": "SPINE-01",
+        "node_j": "R4-S004",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S005",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S005",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S006",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S006",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S007",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S007",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      },
+      {
+        "id": "STRUCT-R4-S008",
+        "node_i": "SPINE-02",
+        "node_j": "R4-S008",
+        "kind": "beam_column",
+        "area": 0.5,
+        "elastic_modulus": 200000000000.0,
+        "moment_of_inertia": 0.1,
+        "capacity": 50000000.0,
+        "particle_dependency": true
+      }
+    ],
+    "load_cases": [
+      {
+        "name": "base",
+        "particle_availability": 0.0,
+        "damage_modifier": 1.0,
+        "nodal_load": 10000.0
+      },
+      {
+        "name": "particle_enhanced",
+        "particle_availability": 1.0,
+        "damage_modifier": 1.0,
+        "nodal_load": 8000.0
+      },
+      {
+        "name": "partial_particle_loss",
+        "particle_availability": 0.5,
+        "damage_modifier": 0.9,
+        "nodal_load": 9000.0
+      },
+      {
+        "name": "complete_particle_loss",
+        "particle_availability": 0.0,
+        "damage_modifier": 0.8,
+        "nodal_load": 10000.0
+      },
+      {
+        "name": "transitional_failure",
+        "particle_availability": 0.25,
+        "damage_modifier": 0.65,
+        "nodal_load": 12000.0
+      }
+    ]
+  }
 }

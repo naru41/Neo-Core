@@ -18,7 +18,7 @@ Return JSON only in this exact shape:
 {"p":"...", "q":[
  ["name","theme","landmark","conflict","torque","particle"],
  ["name","theme","landmark","conflict","torque","particle"]]}
-Each string must contain one or two words. Do not add markdown or other fields.
+Each string must contain one short word. Do not add markdown or other fields.
 Canon: Grand Drive is a seven-ring clock city powered by the finite Eternal
 Mechanism. Ring 4 is The Bourgeois Axle, rotates counter-clockwise, and each
 four-sector Quarter contains Machinist Guild, Press Ring, Brass Bazaar, and
@@ -28,13 +28,13 @@ Propose exactly two distinct Quarter concepts. Do not generate sectors,
 topology, IDs, capacities, or routes; deterministic code owns those.
 You propose; deterministic validators decide whether the result is valid."""
 
-ShortText = Annotated[str, StringConstraints(min_length=1, max_length=16)]
+ShortText = Annotated[str, StringConstraints(min_length=1, max_length=8)]
 
 
 class CompactProposal(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    p: Annotated[str, StringConstraints(min_length=1, max_length=24)]
+    p: Annotated[str, StringConstraints(min_length=1, max_length=12)]
     q: list[tuple[ShortText, ShortText, ShortText, ShortText, ShortText, ShortText]] = (
         Field(min_length=2, max_length=2)
     )
@@ -70,7 +70,7 @@ class OllamaPlanner:
                             "seed": requirements.seed,
                             "temperature": 0.4,
                             "num_ctx": 2048,
-                            "num_predict": 96,
+                            "num_predict": 64,
                         },
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
@@ -97,6 +97,8 @@ class OllamaPlanner:
                 feedback = "\nRepair these solver errors: " + "; ".join(
                     f"{error.code}: {error.message}" for error in errors
                 )
+            except httpx.TimeoutException:
+                break
             except (httpx.HTTPError, ValueError, KeyError) as error:
                 feedback = f"\nPrevious JSON was invalid. Repair it: {error}"
         return repair_city(generate_city(requirements=requirements))

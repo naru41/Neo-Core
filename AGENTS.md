@@ -25,6 +25,8 @@
    - If the plan must change because of a verified blocker, make the smallest necessary adjustment and state it clearly.
 
 5. **Write the least code necessary.**
+   - Before creating a function, search the project for existing functions or helpers with the same or similar responsibility and inspect their callers.
+   - Reuse or extend an existing function when it can satisfy the requirement without changing its established behavior or breaking existing flows; create a new function only when reuse is unsafe or would blur responsibilities.
    - Prefer modifying or reusing existing project code over creating new implementations.
    - When a feature requires functionality that is already provided by an official or trustworthy GitHub project, library, SDK, template, plugin, or example, use or integrate it instead of rebuilding the feature from scratch.
    - Prefer repositories owned by the official vendor, framework, platform, or recognized maintainer.

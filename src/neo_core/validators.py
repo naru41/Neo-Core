@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isclose, pi
 
 import networkx as nx
 
@@ -294,9 +295,259 @@ def validate_traceability(city: CitySpec) -> list[ValidationError]:
     return errors
 
 
+def validate_engineering(city: CitySpec) -> list[ValidationError]:
+    errors: list[ValidationError] = []
+    sectors = {sector.id: sector for sector in city.sectors}
+
+    for flow in (city.torque_graph, city.particle_graph):
+        graph = nx.DiGraph(
+            (edge.source, edge.target)
+            for edge in flow.edges
+            if not edge.backup
+        )
+        for edge in flow.edges:
+            if edge.load > edge.capacity:
+                errors.append(
+                    ValidationError(
+                        "FLOW_CAPACITY_EXCEEDED",
+                        f"{flow.kind} {edge.source}/{edge.target}: "
+                        f"{edge.load:.2f}/{edge.capacity:.2f}",
+                    )
+                )
+        for node in flow.nodes:
+            incoming = [edge for edge in flow.edges if edge.target == node]
+            outgoing = [edge for edge in flow.edges if edge.source == node]
+            if (
+                incoming
+                and outgoing
+                and not isclose(
+                    sum(edge.load for edge in incoming),
+                    sum(edge.load for edge in outgoing),
+                )
+            ):
+                errors.append(
+                    ValidationError(
+                        "FLOW_CONSERVATION_ERROR",
+                        f"{flow.kind} {node}",
+                    )
+                )
+        for sector in city.sectors:
+            if not nx.has_path(graph, city.core_id, sector.id):
+                errors.append(
+                    ValidationError(
+                        "FLOW_RECEIVER_DISCONNECTED",
+                        f"{flow.kind} {sector.id}",
+                    )
+                )
+            backups = [
+                edge
+                for edge in flow.edges
+                if edge.target == sector.clock_cell.id
+                and edge.backup
+                and edge.source != sector.spine_id
+            ]
+            if not backups:
+                errors.append(
+                    ValidationError(
+                        "BACKUP_ROUTE_MISSING",
+                        f"{flow.kind} {sector.id}",
+                    )
+                )
+            primary_load = max(
+                (
+                    edge.load
+                    for edge in flow.edges
+                    if edge.target == sector.clock_cell.id and not edge.backup
+                ),
+                default=0,
+            )
+            if any(edge.capacity < primary_load for edge in backups):
+                errors.append(
+                    ValidationError(
+                        "BACKUP_CAPACITY_INSUFFICIENT",
+                        f"{flow.kind} {sector.id}",
+                    )
+                )
+        for failed_spine in city.spines:
+            for alternate_spine in city.spines:
+                if alternate_spine.id == failed_spine.id:
+                    continue
+                upstream = next(
+                    (
+                        edge
+                        for edge in flow.edges
+                        if edge.source == city.core_id
+                        and edge.target == alternate_spine.id
+                    ),
+                    None,
+                )
+                normal_load = sum(
+                    edge.load
+                    for edge in flow.edges
+                    if edge.source == alternate_spine.id and not edge.backup
+                )
+                failover_load = sum(
+                    primary.load
+                    for primary in flow.edges
+                    if primary.source == failed_spine.id
+                    and not primary.backup
+                    and any(
+                        backup.target == primary.target
+                        and backup.source == alternate_spine.id
+                        and backup.backup
+                        for backup in flow.edges
+                    )
+                )
+                if (
+                    upstream is None
+                    or normal_load + failover_load > upstream.capacity
+                ):
+                    errors.append(
+                        ValidationError(
+                            "BACKUP_SOURCE_CAPACITY_INSUFFICIENT",
+                            f"{flow.kind} {failed_spine.id}/{alternate_spine.id}",
+                        )
+                    )
+
+    dependency = nx.DiGraph(city.dependency_graph.edges)
+    for sector in city.sectors:
+        for target in (sector.id, sector.clock_cell.emergency_route):
+            if not nx.has_path(dependency, city.core_id, target):
+                errors.append(
+                    ValidationError(
+                        "DEPENDENCY_PATH_MISSING",
+                        f"{sector.id}/{target}",
+                    )
+                )
+
+    placements = sorted(
+        city.movement_schedule.placements,
+        key=lambda placement: placement.angle_start,
+    )
+    if (
+        [placement.angle_start for placement in placements]
+        != [index * 45 for index in range(8)]
+        or [placement.angle_end for placement in placements]
+        != [(index + 1) * 45 for index in range(8)]
+    ):
+        errors.append(
+            ValidationError(
+                "PLACEMENT_COLLISION",
+                "Ring 4 sector angles must partition 360 degrees",
+            )
+        )
+    for placement in placements:
+        arc_width = (
+            placement.inner_radius
+            * (placement.angle_end - placement.angle_start)
+            * pi
+            / 180
+        )
+        radial_width = placement.outer_radius - placement.inner_radius
+        if placement.collision_clearance * 2 >= min(arc_width, radial_width):
+            errors.append(
+                ValidationError(
+                    "PLACEMENT_COLLISION",
+                    f"{placement.sector_id} collision clearance exceeds available space",
+                )
+            )
+
+    windows = city.movement_schedule.windows
+    offsets = sorted(window.movement_offset_seconds for window in windows)
+    repeat_seconds = city.movement_schedule.repeat_minutes * 60
+    gaps = [
+        right - left
+        for left, right in zip(offsets, offsets[1:])
+    ] + [offsets[0] + repeat_seconds - offsets[-1]]
+    if (
+        offsets[-1] >= repeat_seconds
+        or min(gaps) < 5
+    ):
+        errors.append(
+            ValidationError(
+                "MOVEMENT_COLLISION",
+                "movement offsets must be at least 5 seconds apart",
+            )
+        )
+    for window in windows:
+        sector = sectors[window.sector_id]
+        if (
+            window.movement_behavior != sector.identity.movement_phase_behavior
+            or window.runner_opportunity
+            != sector.identity.movement_window_opportunity
+        ):
+            errors.append(
+                ValidationError(
+                    "IDENTITY_MOVEMENT_MISMATCH",
+                    window.sector_id,
+                )
+            )
+        movement_end = window.movement_end_minute
+        if movement_end <= window.movement_start_minute:
+            movement_end += 60
+        bridge_end = window.bridge_open_end_minute
+        if bridge_end <= window.bridge_open_start_minute:
+            bridge_end += 60
+        movement = {
+            minute % 60
+            for minute in range(window.movement_start_minute, movement_end)
+        }
+        bridge = {
+            minute % 60
+            for minute in range(window.bridge_open_start_minute, bridge_end)
+        }
+        if movement & bridge:
+            errors.append(
+                ValidationError(
+                    "BRIDGE_WINDOW_COLLISION",
+                    window.sector_id,
+                )
+            )
+
+    structure = nx.Graph(
+        (element.node_i, element.node_j)
+        for element in city.structural_skeleton.elements
+    )
+    fixed = {
+        node.id
+        for node in city.structural_skeleton.nodes
+        if all(node.fixed)
+    }
+    if city.core_id not in fixed:
+        errors.append(
+            ValidationError(
+                "STRUCTURAL_SUPPORT_MISSING",
+                city.core_id,
+            )
+        )
+    for sector in city.sectors:
+        if not nx.has_path(structure, city.core_id, sector.id):
+            errors.append(
+                ValidationError(
+                    "STRUCTURAL_PATH_MISSING",
+                    sector.id,
+                )
+            )
+    cases = [case.name for case in city.structural_skeleton.load_cases]
+    if len(set(cases)) != len(cases):
+        errors.append(
+            ValidationError(
+                "STRUCTURAL_LOAD_CASE_DUPLICATE",
+                "/".join(cases),
+            )
+        )
+    return errors
+
+
 def validate_city(city: CitySpec) -> list[ValidationError]:
     errors = validate_traceability(city)
     errors.extend(validate_identity(city))
-    if sum(spine.torque_capacity for spine in city.spines) > 600:
+    errors.extend(validate_engineering(city))
+    torque_load = sum(
+        edge.load
+        for edge in city.torque_graph.edges
+        if edge.source == city.core_id
+    )
+    if torque_load > 600:
         errors.append(ValidationError("TORQUE_BUDGET_EXCEEDED", "Ring 4 prototype > 600"))
     return errors
